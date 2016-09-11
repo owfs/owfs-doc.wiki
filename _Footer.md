@@ -1,1 +1,1 @@
-OWFS is still hosted at https://sourceforge.net/projects/owfs/
+This is a footer: OWFS is still hosted at https://sourceforge.net/projects/owfs/
