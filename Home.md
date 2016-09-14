@@ -6,6 +6,20 @@ Welcome to the owfs-doc wiki!
 
 OWFS is an easy way to use the powerful 1-wire system of Dallas/Maxim.
 
+It consists of several main components:
+* Owserver
+* OWFS
+* owhttpd
+* owftpd
+* owshell
+
+A typical usage of owfs involves using <b>owserver</b> to talk to the hardware, with the other services, e.g. owhttpd, owfs, owftpd, and owshell communicating with owserver to read/write data. 
+
+For a walk-through of how this works and how to set it up, please see:
+* OWFS usage
+* OWFS installation
+* OWFS man pages
+
 ## What is 1Wire®
 
 Dallas/Maxim manufactures a line of sensors for various applications (see below for list). The sensors are designed to operate on a multi-drop network, many using parasitic power. Each devices is addressed using a unique 64-bit ROM, encoded with its type and function. This makes creating and extending multi-function networks relatively painless.
@@ -20,7 +34,7 @@ A summary of 1Wire devices/networks:
 
 ## 1Wire Devices
 
-1Wire sensors comprise myriad functionalities. For a complete list, see here.
+1Wire sensors comprise myriad functionalities. For a complete list, see the [1Wire Device List](1Wire Device List).
 
 Some examples:
 * Low-cost digital temperature sensors (see the ever-popular DS18B20)
