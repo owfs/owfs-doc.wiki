@@ -6,6 +6,7 @@ Welcome to the owfs-doc wiki!
 
 OWFS is an easy way to use the powerful 1-wire system of Dallas/Maxim.
 
+### Core components
 It consists of several main components:
 * Owserver
 * OWFS
@@ -13,12 +14,19 @@ It consists of several main components:
 * owftpd
 * owshell
 
-A typical usage of owfs involves using <b>owserver</b> to talk to the hardware, with the other services, e.g. owhttpd, owfs, owftpd, and owshell communicating with owserver to read/write data. 
+A typical usage of owfs involves using <b>owserver</b> to talk to the hardware, with the other services,  owhttpd, owfs, owftpd, and owshell communicating with owserver to read/write data. 
 
 For a walk-through of how this works and how to set it up, please see:
 * OWFS usage
 * OWFS installation
 * OWFS man pages
+
+### Language Modules
+* owperl
+* owcapi
+* owpython
+* ownet
+* ...
 
 ## What is 1Wire®
 
