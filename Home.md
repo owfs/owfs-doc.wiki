@@ -1,12 +1,42 @@
+# OWFS :: 1Wire® File system
+
 Welcome to the owfs-doc wiki!
 
-This is just a test to see how well Githubs wiki support works.
+## What is OWFS
+
+OWFS is an easy way to use the powerful 1-wire system of Dallas/Maxim.
+
+## What is 1Wire®
+
+Dallas/Maxim manufactures a line of sensors for various applications (see below for list). The sensors are designed to operate on a multi-drop network, many using parasitic power. Each devices is addressed using a unique 64-bit ROM, encoded with its type and function. This makes creating and extending multi-function networks relatively painless.
+
+A summary of 1Wire devices/networks:
+* Inexpensive devices, simple wiring, parasitic power
+* Unique addresses, individually addressable
+* USB, serial and i2c adapters
+* Mature technology, consulting and aftermarket support
+* iButton steel sealed devices
+* 3rd-party designs that extend the proprietary device families
+
+## 1Wire Devices
+
+1Wire sensors comprise myriad functionalities. For a complete list, see here.
+
+Some examples:
+* Low-cost digital temperature sensors (see the ever-popular DS18B20)
+* Memory (read/write, read-only, combinations)
+* Thermocouple temperature
+* Humidity
+* RTD (via 3rd party)
+
+Here is an image of two DS1995 devices in the popular iButton format:
+
+![ DS1995-small](/owfs/owfs-doc/raw/master/DS1995-small.png)
+
+## 1Wire Adapters
 
 Here is a page link: [Introduction](Introduction)
 
-And this is an image of two DS1995 devices:
-
-![ DS1995-small](/owfs/owfs-doc/raw/master/DS1995-small.png)
 
 ### OWFS host adapter/driver options.
 <table>
