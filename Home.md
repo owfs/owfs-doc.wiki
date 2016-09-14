@@ -8,7 +8,7 @@ OWFS is an easy way to use the powerful 1-wire system of Dallas/Maxim.
 
 ### Core components
 It consists of several main components:
-* Owserver
+* owserver
 * OWFS
 * owhttpd
 * owftpd
