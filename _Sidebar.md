@@ -1,6 +1,5 @@
 * [Home](Home)
 * [Introduction](Introduction)
-* [1Wire-Device-List](1Wire-Device-List)
 * [OWFS-Installation](OWFS-Installation)
 * [OWFS-Usage](OWFS-Usage)
 * [Contribute](Contribute)
@@ -19,7 +18,8 @@
  * [owtcl](owtcl)
 * External language bindings
  * [pyownet](https://github.com/miccoli/pyownet)
-* Devices
+* [1Wire-Device-List](1Wire-Device-List)
+* Device man pages
  * [DS1821](DS1821)
  * [DS1822](DS1822)
  * [DS1825](DS1825)
