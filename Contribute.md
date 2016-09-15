@@ -1,5 +1,8 @@
 So you want to contribute? Great!
 
-This page is kind of just a test so far. We’re still at Source Forge.
+We're in the process of moving from Source Forge to GitHub, so we're in a bit of flux at the moment.
+Any questions, please use the (old) mail list.
 
-Hello Johan and OWFS-Developer Team, I, as a mere OWFS user, think it's great you have a discussion on how to improve the documentation and, at the same time, get more people involved contributing - which I hereby tested doing ;)
+The main documentation will be moved to this wiki, so if you want to contribute docs, this is a great point to start. The git repo is still hosted on Sourceforge, but it is mirrored [here](/owfs/owfs), and Github will host the main one later on.
+
+
