@@ -1,5 +1,6 @@
 ## Devices by Family Code
-|| Family Code || Device Name(s) || Description ||
+| Family Code  | Device Name(s)   | Description  |
+|--------------|------------------|--------------|
 | 1 | [DS1990A](DS1990A), [DS1990R](DS1990R), [DS2401](DS2401), [DS2411](DS2411) | Serial number |
 | 2 | [DS1991](DS1991) | 1152b Secure memory |
 | 4 | [DS2404](DS2404) | EconoRAM time chip |
