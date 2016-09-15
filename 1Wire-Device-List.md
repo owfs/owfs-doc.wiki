@@ -2,7 +2,6 @@
 <table>
 <tr>
   <th colspan="3">Devices by family code</th>
-
 </tr>
 <tr>
   <td >Family Code</th>
