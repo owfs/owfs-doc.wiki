@@ -3,7 +3,7 @@
 * [OWFS-Installation](OWFS-Installation)
 * [OWFS-Usage](OWFS-Usage)
 * [Contribute](Contribute)
-* Components
+* Components (man pages)
  * [owserver](owserver)
  * [owshell](owshell)
  * [owftpd](owftpd)
@@ -12,14 +12,14 @@
  * [owmon](owmon)
  * [ownet](ownet)
  * [owtap](owtap)
-* Language bindings
+* Language bindings (man pages)
  * [owcapi](owcapi)
  * [owperl](owperl)
  * [owtcl](owtcl)
 * External language bindings
  * [pyownet](https://github.com/miccoli/pyownet)
 * [1Wire-Device-List](1Wire-Device-List)
-* Device man pages
+* Devices (man pages)
  * [DS1821](DS1821)
  * [DS1822](DS1822)
  * [DS1825](DS1825)
