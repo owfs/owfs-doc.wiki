@@ -1,9 +1,9 @@
 * [Home](Home)
 * [Introduction](Introduction)
 * [1Wire-Device-List](1Wire-Device-List)
-* [Contribute](Contribute)
 * [OWFS-Installation](OWFS-Installation)
 * [OWFS-Usage](OWFS-Usage)
+* [Contribute](Contribute)
 * Components
  * [owserver](owserver)
  * [owshell](owshell)
