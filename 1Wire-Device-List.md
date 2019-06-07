@@ -64,4 +64,4 @@
 | EE | mTC002 |   |
 | EF | Moisture Hub |   |
 | FC | BAE0910, BAE0911 |   |
-| FF | (Swart LCD)[LCD] |  |
+| FF | [Swart LCD](LCD) |  |
