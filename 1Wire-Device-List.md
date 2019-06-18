@@ -60,7 +60,7 @@
 | A6 | mTS017 |   |
 | B1 | mTC001 |   |
 | B2 | mAM001 |   |
-| B3 | mTC002 |   |
+| B3 | mTC002, [DS2432](DS2432) |   |
 | EE | mTC002 |   |
 | EF | Moisture Hub |   |
 | FC | BAE0910, BAE0911 |   |
