@@ -16,7 +16,7 @@
  Bus masters come in a variety of configurations including serial, parallel, i2c, network or USB adapters.
 
 ### OWFS design
- _OWFS_ is a suite of programs that designed to make the 1-wire bus and its devices easily accessible. The underlying principle is to create a virtual filesystem, with the unique ID being the directory, and the individual properties of the device are represented as simple files that can be read and written. .PP  Details of the individual slave or master design are hidden behind a consistent interface. The goal is to  provide an easy set of tools for a software designer to create monitoring or control applications. There  are some performance enhancements in the implementation, including data caching, parallel access to bus  masters, and aggregation of device communication. Still the fundemental goal has been ease of use, flexibility  and correctness rather than speed.
+ _OWFS_ is a suite of programs that designed to make the 1-wire bus and its devices easily accessible. The underlying principle is to create a virtual filesystem, with the unique ID being the directory, and the individual properties of the device are represented as simple files that can be read and written. .PP  Details of the individual slave or master design are hidden behind a consistent interface. The goal is to  provide an easy set of tools for a software designer to create monitoring or control applications. There  are some performance enhancements in the implementation, including data caching, parallel access to bus  masters, and aggregation of device communication. Still the fundamental goal has been ease of use, flexibility and correctness rather than speed.
 
 ### owftpd
  **owhttpd (1)** is an anonymous ftp (file-transfer-protocol) server that shows the Dallas/Maxim 1-Wire bus attached to a computer. The main directory shows the devices found, You can then navigate to individual devices, view and set their properties.
@@ -33,23 +33,23 @@
  Linux and BSD enforce a security policy restricting access to hardware ports. You must have sufficient rights to access the given port or access will silently fail.
 
 ## "* Serial devices"
- _port _ specifies a serial port, e.g.  _/dev/ttyS0_
+ _port _ specifies a serial port, e.g.  _/dev/ttyS0_ or an USB port accessed as serial port, e.g. \fI/dev/ttyUSB0\fR
 
- If OWFS was built with \fBlibftdi\fR support, you may be able to use the _ftdi:_ prefix to address a FTDI-based USB device.  
+ If OWFS was built with \fBlibftdi\fR support, you may be able to use the _ftdi:_ prefix in any of the options as \fIport\fR to address a FTDI-based USB device.  
  For details, see the FTDI ADDRESSING section.
 
- \fI-d port\fI \fR|\fR \fI--device=port\fI \fB(DS2480B)\fB DS2480B-based bus master (like the DS9097U or the LINK in emulation mode). If the adapter doesn't respond, a passive type (DS9907E or diode/resistor) circuit will be assumed.
+ \fI-d port\fI \fR|\fR \fI--device=port\fI \fB(DS2480B)\fB DS2480B-based bus master (like the \fBDS9097U\fR or an adapter of the \fBLINK\fR family in emulation mode). If the adapter doesn't respond, a passive type (DS9907E or diode/resistor) circuit will be assumed.
 
  _--serial_flextime | --serial_regulartime \fB(DS2480B)\fB_  
  Changes details of bus timing (see DS2480B datasheet). Some devices, like the _Swart LCD_ cannot work with _flextime._
 
- \fI--baud=\fI\fR1200|9600|19200|38400|57600|115200\fR \fB(DS2480B,LINK,HA5)\fB Sets the initial serial port communication speed for all bus masters. Not all serial devices support all speeds. You can change the individual bus master speed for the **LINK** and **DS2880B** in the interface/settings directory. The **HA5** speed is set in hardware, so the command line buad rate should match that rate.  
- Usually the default settings (9600 for **LINK** and **DS2480B** ) and 115200 for the **HA5** are sane and shouldn't be changed.
+ \fI--baud=\fI\fR1200|9600|19200|38400|57600|115200\fR \fB(DS2480B,LINK,HA5)\fB Sets the initial serial port communication speed for all bus masters. Not all serial devices support all speeds. You can change the individual bus master speed for a device of the **LINK** family and **DS2880B** in the interface/settings directory. The **HA5** speed is set in hardware, so the command line baud rate should match that rate.  
+ Usually the default settings (9600 for a device of the **LINK** family and **DS2480B** ) and 115200 for the **HA5** are sane and shouldn't be changed.
 
  \fI--straight_polarity\fI  \fR|\fR \fI--reverse_polarity\fI \fB(DS2480B)\fB Reverse polarity of the DS2480B output transistors? Not needed for the DS9097U, but required for some other designs.
 
  \fI--link=port\fI \fB(LINK)\fB **iButtonLink** _LINK_ adapter (all versions) in non-emulation mode. Uses an ascii protocol over serial.  
- This supports the simplified \fIftdi:\fB<serial>\fR addressing scheme.
+ This supports the simplified \fIftdi:\fB<serial number>\fR addressing scheme.
 
  \fI--ha7e=port\fI \fB(HA7E)\fB **Embedded Data Systems** _HA7E_ adapter ( and _HA7S_ ) in native ascii mode.
 
@@ -72,7 +72,7 @@
 
  _\-u  \fR|\ \fI\-\-usb_ DS2490 based bus master (like the DS9490R).
 
- _\-u2  \fR|\ \fI\-\-usb=2_ Use the second USB bus master. (The order isn't predicatble, however, since the operating system does not conssitently order USB devices).
+ _\-u2  \fR|\ \fI\-\-usb=2_ Use the second USB bus master. (The order isn't predicatble, however, since the operating system does not consistently order USB devices).
 
  _\-uall  \fR|\ \fI\-\-usb=ALL_ Use all the USB devices.
 
@@ -122,9 +122,9 @@
 
  _devices_ is a list of comma-separated 1-wire devices in the following formats. Note that a valid CRC8 code is created automatically.
 
- 10,05,21 Hexidecimal _family codes_ (the DS18S20, DS2405 and DS1921 in this example).
+ 10,05,21 Hexadecimal _family codes_ (the DS18S20, DS2405 and DS1921 in this example).
 
- 10.12AB23431211 A more complete hexidecimal unique address. Useful when an actual hardware device should be simulated.
+ 10.12AB23431211 A more complete hexadecimal unique address. Useful when an actual hardware device should be simulated.
 
  DS2408,DS2489 The 1-wire device name. (Full ID cannot be speciifed in this format).
 
@@ -148,24 +148,53 @@
 ## "FTDI ADDRESSING"
  FTDI is a brand of USB-to-serial chips which are very common. If your serial device is connected via a USB serial dongle based on a FTDI chip, or if your  adapter uses a built-in FTDI USB chip (for example, the LinkUSB), you can use this FTDI addressing.
 
- The main benifit with this mode of access is that we can decrease the communication delay, yielding twice as fast 1-Wire communication in many cases.
+ The main benefit with this mode of access is that we can decrease the communication delay, yielding twice as fast 1-Wire communication in many cases.
 
- The following values for \fIport\fR can be used to identify a specific FTDI port. Note that this requires that OWFS is built with libftdi support.
+ The following values for \fIport\fR can be used to identify a specific FTDI port in several of the serial devices options.  
+ Note that this requires that OWFS is built with libftdi support, which might not be the case in standard repositories.
 
- \fIftdi:d:\fB<devicenode>\fB path of bus and device-node (e.g. "003/001") within usb device tree (usually at /proc/bus/usb/)
+ \fIftdi:d:\fB<device-node>\fB path of bus and device-node (e.g. "003/001") within usb device tree (usually at /proc/bus/usb/ or /dev/bus/usb/)
 
  \fIftdi:i:\fI\fB<vendor>:<product>\fB first device with given vendor and product id, ids can be decimal, octal (preceded by "0") or hex (preceded by "0x")
 
  \fIftdi:i:\fI\fB<vendor>:<product>:<index>\fB as above with index being the number of the device (starting with 0) if there are more than one
 
- \fIftdi:s:\fI\fB<vendor>:<product>:<serial>\fB first device with given vendor id, product id and serial string
+ \fIftdi:s:\fI\fB<vendor>:<product>:<serial number>\fB the device with given vendor id, product id and serial number string
 
  The above formats are parsed fully by libftdi (minus the \fIftdi:\fR prefix).
 
 ### Simplified device \fBserial-only\fB support
  An additional format is supported, for certain bus types. This only specifies the USB serial number.
 
- \fIftdi:\fI\fB<serial>\fB Identifies a FTDI device by serial only. Currently, this is only valid for the VID/PID found on the LinkUSB (i.e. --link). Note that those VID/PID's are the default for any FT232R device, and in no way exclusive to LinkUSB.
+ \fIftdi:\fI\fB<serial number>\fB Identifies a FTDI device by serial number only. Currently, this is only valid for the VID/PID found on the LinkUSB (i.e. --link). Note that those VID/PID's are the default for any FT232R device, and in no way exclusive to LinkUSB.
+
+### Permsissions
+ In order to run \fBowserver (1)\fR without root privileges - as you should, you must have sufficient permissions to the raw USB node your adapter is connected to e.g. "003/001" (usually at /proc/bus/usb/ or /dev/bus/usb/).
+
+ An easy way to achieve this would be using \fBchown (1)\fR:
+
+ \fBsudo chown :<your user> /dev/bus/usb/003/001 changes the group of the raw USB node "003/001" from default "root" to "<your user>"
+
+ You can also write a \fBudev (1)\fR rule for your adapter:
+
+ \fBSUBSYSTEM=="usb", DRIVER=="usb", ATTR{idVendor}=="0403", ATTR{idProduct}=="6001", ATTR{serial}=="AK0048A0", GROUP="owsrv"\fR saved as a file e.g. "10-FTDI-LinkUSB.rules" in "/etc/udev/rules.d/", this rule will automate the process of changing the group to "owsrv" of the raw USB node the LinkUSB adapter with S/N:AK0048A0 is connected to.
+
+### Serial USB node
+ Communication in FTDI mode accesses the RAW USB node and NOT the serial USB node your OS might have created automatically e.g. /dev/ttyUSB0.  
+ As a side effect, if existing, the serial USB node e.g. /dev/ttyUSB0 is removed on successful starting of \fBowserver (1)\fR. After it's termination un- and re-plugging the adapter, or un- and reloading of the module ftdi_sio will recreate the serial USB node.
+
+### Finding FTDI related information on your USB adapter
+ \fBowusbprobe\fR is THE tool to find the information needed for direct FTDI addressing  
+ However this tool might not yet be packaged in your version. Alternatively you can also use lsusb to find the usb node your adapter is connected to, and then use lsusb again on this very node:
+
+ \fBsudo lsusb -D /path/to/your/raw/USB/device/node  |egrep "idVendor|idProduct|iSerial" sudo is necessary to get the value of iSerial field, if the permissions are still unchanged
+
+### Examples FTDI addressing
+
+
+ \fBowserver -d ftdi:s:0x0403:0x6001:A800bXHr\fR starts owserver with a LinkUSB (VID:0x0403,PID:0x6001,S/N:A800bXHr) as bus master in DS2480B-based emulation mode with direct FTDI access
+
+ \fBowserver --link=ftdi:A800bXHr\fR starts owserver with a LinkUSB (S/N:A800bXHr) as bus master identified by serial number only in native mode with direct FTDI access
 
 ## SPECIFIC OPTIONS
 
@@ -355,7 +384,7 @@
  **[owfs (1)](owfs)** **[owhttpd (1)](owhttpd)** **[owftpd (1)](owftpd)** **[owserver (1)](owserver)** **[owdir (1)](owdir)** **[owread (1)](owread)** **[owwrite (1)](owwrite)** **[owpresent (1)](owpresent)** **[owtap (1)](owtap)**
 
 ### Configuration and testing
- **[owfs (5)](owfs)** **[owtap (1)](owtap)** **[owmon (1)](owmon)**
+ **[owfs (5)](owfs)** **[owfs.aliasfile (5)](owfs.aliasfile)** **[owtap (1)](owtap)** **[owmon (1)](owmon)**
 
 ### Language bindings
  **[owtcl (3)](owtcl)** **[owperl (3)](owperl)** **[owcapi (3)](owcapi)**

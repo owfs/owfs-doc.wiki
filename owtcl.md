@@ -37,7 +37,7 @@
  Bus masters come in a variety of configurations including serial, parallel, i2c, network or USB adapters.
 
 ### OWFS design
- _OWFS_ is a suite of programs that designed to make the 1-wire bus and its devices easily accessible. The underlying principle is to create a virtual filesystem, with the unique ID being the directory, and the individual properties of the device are represented as simple files that can be read and written. .PP  Details of the individual slave or master design are hidden behind a consistent interface. The goal is to  provide an easy set of tools for a software designer to create monitoring or control applications. There  are some performance enhancements in the implementation, including data caching, parallel access to bus  masters, and aggregation of device communication. Still the fundemental goal has been ease of use, flexibility  and correctness rather than speed.
+ _OWFS_ is a suite of programs that designed to make the 1-wire bus and its devices easily accessible. The underlying principle is to create a virtual filesystem, with the unique ID being the directory, and the individual properties of the device are represented as simple files that can be read and written. .PP  Details of the individual slave or master design are hidden behind a consistent interface. The goal is to  provide an easy set of tools for a software designer to create monitoring or control applications. There  are some performance enhancements in the implementation, including data caching, parallel access to bus  masters, and aggregation of device communication. Still the fundamental goal has been ease of use, flexibility and correctness rather than speed.
 
 ### owtcl
  **owtcl (3)** is a Tcl extension that provides an interface to OWFS. The underlying interface to the 1-wire bus is identical to  **owfs (1)** (filesystem view) and  **owhttpd (1) ** web server interface. Only the top layer has been modified to return native Tcl data.
@@ -98,7 +98,7 @@
  **[owfs (1)](owfs)** **[owhttpd (1)](owhttpd)** **[owftpd (1)](owftpd)** **[owserver (1)](owserver)** **[owdir (1)](owdir)** **[owread (1)](owread)** **[owwrite (1)](owwrite)** **[owpresent (1)](owpresent)** **[owtap (1)](owtap)**
 
 ### Configuration and testing
- **[owfs (5)](owfs)** **[owtap (1)](owtap)** **[owmon (1)](owmon)**
+ **[owfs (5)](owfs)** **[owfs.aliasfile (5)](owfs.aliasfile)** **[owtap (1)](owtap)** **[owmon (1)](owmon)**
 
 ### Language bindings
  **[owtcl (3)](owtcl)** **[owperl (3)](owperl)** **[owcapi (3)](owcapi)**

@@ -54,14 +54,14 @@
  Bus masters come in a variety of configurations including serial, parallel, i2c, network or USB adapters.
 
 ### OWFS design
- _OWFS_ is a suite of programs that designed to make the 1-wire bus and its devices easily accessible. The underlying principle is to create a virtual filesystem, with the unique ID being the directory, and the individual properties of the device are represented as simple files that can be read and written. .PP  Details of the individual slave or master design are hidden behind a consistent interface. The goal is to  provide an easy set of tools for a software designer to create monitoring or control applications. There  are some performance enhancements in the implementation, including data caching, parallel access to bus  masters, and aggregation of device communication. Still the fundemental goal has been ease of use, flexibility  and correctness rather than speed.
+ _OWFS_ is a suite of programs that designed to make the 1-wire bus and its devices easily accessible. The underlying principle is to create a virtual filesystem, with the unique ID being the directory, and the individual properties of the device are represented as simple files that can be read and written. .PP  Details of the individual slave or master design are hidden behind a consistent interface. The goal is to  provide an easy set of tools for a software designer to create monitoring or control applications. There  are some performance enhancements in the implementation, including data caching, parallel access to bus  masters, and aggregation of device communication. Still the fundamental goal has been ease of use, flexibility and correctness rather than speed.
 
 ### OWSHELL programs
  **owdir owread owwrite ** and  **owget** are collectively called the **owshell** programs. They allow lightweight access to an **owserver (1)** for use in command line scripts.
 
  Unlike **owserver (1) owhttpd (1) owftpd (1) owhttpd (1)** there is not persistent connection with the 1-wire bus, no caching and no multithreading. Instead, each program connects to a running **owserver (1)** and performs a quick set of queries.
 
- **owserver (1)** performs the actual 1-wire connection (to physical 1-wire busses or other **owserver** programs), performs concurrency locking, caching, and error collection.
+ **owserver (1)** performs the actual 1-wire connection (to physical 1-wire buses or other **owserver** programs), performs concurrency locking, caching, and error collection.
 
  **owshell** programs are intended for use in command line scripts. An alternative approach is to mount an **owfs (1)** filesystem and perform direct file lists, reads and writes.
 
@@ -104,9 +104,9 @@
 
 
 ## \-\-hex
- Hexidecimal mode. For reading data, each byte of character will be displayed as two characrters 0-9ABCDEF. Most useful for reading memory locations. No spaces between data.
+ Hexadecimal mode. For reading data, each byte of character will be displayed as two characrters 0-9ABCDEF. Most useful for reading memory locations. No spaces between data.
 
- Writing data in hexidecimal mode just means that the data should be given as one long hexidecimal string.
+ Writing data in hexadecimal mode just means that the data should be given as one long hexadecimal string.
 
 ## \-\-start=offset
  Read or write memory locations starting at the offset byte rather than the beginning. An offset of 0 means the beginning (and is the default).
@@ -160,7 +160,7 @@
  **[owfs (1)](owfs)** **[owhttpd (1)](owhttpd)** **[owftpd (1)](owftpd)** **[owserver (1)](owserver)** **[owdir (1)](owdir)** **[owread (1)](owread)** **[owwrite (1)](owwrite)** **[owpresent (1)](owpresent)** **[owtap (1)](owtap)**
 
 ### Configuration and testing
- **[owfs (5)](owfs)** **[owtap (1)](owtap)** **[owmon (1)](owmon)**
+ **[owfs (5)](owfs)** **[owfs.aliasfile (5)](owfs.aliasfile)** **[owtap (1)](owtap)** **[owmon (1)](owmon)**
 
 ### Language bindings
  **[owtcl (3)](owtcl)** **[owperl (3)](owperl)** **[owcapi (3)](owcapi)**

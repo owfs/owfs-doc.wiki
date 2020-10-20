@@ -51,7 +51,7 @@
  Bus masters come in a variety of configurations including serial, parallel, i2c, network or USB adapters.
 
 ### OWFS design
- _OWFS_ is a suite of programs that designed to make the 1-wire bus and its devices easily accessible. The underlying principle is to create a virtual filesystem, with the unique ID being the directory, and the individual properties of the device are represented as simple files that can be read and written. .PP  Details of the individual slave or master design are hidden behind a consistent interface. The goal is to  provide an easy set of tools for a software designer to create monitoring or control applications. There  are some performance enhancements in the implementation, including data caching, parallel access to bus  masters, and aggregation of device communication. Still the fundemental goal has been ease of use, flexibility  and correctness rather than speed.
+ _OWFS_ is a suite of programs that designed to make the 1-wire bus and its devices easily accessible. The underlying principle is to create a virtual filesystem, with the unique ID being the directory, and the individual properties of the device are represented as simple files that can be read and written. .PP  Details of the individual slave or master design are hidden behind a consistent interface. The goal is to  provide an easy set of tools for a software designer to create monitoring or control applications. There  are some performance enhancements in the implementation, including data caching, parallel access to bus  masters, and aggregation of device communication. Still the fundamental goal has been ease of use, flexibility and correctness rather than speed.
 
 ### Configuration
  **owfs.conf (5)** allows a uniform set of command line parameters to be set.
@@ -61,6 +61,13 @@
  Command line and configuration options can mixed. They will be invoked in the order presented. Left to right for the command line. Top to bottom for the configuration file.
 
  Configuration files can call other configuration files. There is an arbitrary depth of 5 levels to prevent infinite loops. More than one configuration file can be specified.
+
+## OPTIONS
+
+
+ Sets the path to the alias file. The alias file should contain a list of aliases one per line in the format, serial-number = alias  
+ ie. 12.0AB668000000 = office  
+ See owfs.aliasfile (5) for more information about the owfs alias file.
 
 ## SAMPLE
 
@@ -88,7 +95,10 @@
  # # **owhttpd owserver owftpd** specific  
  _port_ = [address:]port # tcp out port  
  #  
- # **Temperature scales**  
+ # **Alias File**  
+ _alias=/home/username/onewire-aliases.config_  
+ #  
+ **Temperature scales**  
  _Celsius_ # default  
  _Fahrenheit_  
  _Kelvin_  
@@ -121,7 +131,7 @@
  # **zeroconf / Bonjour**  
  _zero_ #   turn on zeroconf announcement (default)  
  _nozero_ #   turn off zeroconf announcement  
- . I annouce = name  # name of announced service (optional)  
+ . I announce = name  # name of announced service (optional)  
  _autoserver_ #   Add owservers descovered by zeroconf/Bonjour  
  _noautoserver_ #   Don't use zeroconf/Bonjour owservers (default)  
  #  
@@ -148,7 +158,7 @@
  **[owfs (1)](owfs)** **[owhttpd (1)](owhttpd)** **[owftpd (1)](owftpd)** **[owserver (1)](owserver)** **[owdir (1)](owdir)** **[owread (1)](owread)** **[owwrite (1)](owwrite)** **[owpresent (1)](owpresent)** **[owtap (1)](owtap)**
 
 ### Configuration and testing
- **[owfs (5)](owfs)** **[owtap (1)](owtap)** **[owmon (1)](owmon)**
+ **[owfs (5)](owfs)** **[owfs.aliasfile (5)](owfs.aliasfile)** **[owtap (1)](owtap)** **[owmon (1)](owmon)**
 
 ### Language bindings
  **[owtcl (3)](owtcl)** **[owperl (3)](owperl)** **[owcapi (3)](owcapi)**
