@@ -16,6 +16,8 @@
  * [owcapi](owcapi)
  * [owperl](owperl)
  * [owtcl](owtcl)
+* Misc APIs (man)
+ * [owfs.aliasfile](owfs.aliasfile)
 * External language bindings
  * [pyownet](https://github.com/miccoli/pyownet)
 * [1Wire-Device-List](1Wire-Device-List)
@@ -67,6 +69,8 @@
  * [DS28EC20](DS28EC20)
  * [EDS](EDS)
  * [EEEF](EEEF)
+ * [IBLSS](IBLSS)
+ * [InfernoEmbedded](InfernoEmbedded)
  * [LCD](LCD)
  * [mAM001](mAM001)
  * [mCM001](mCM001)
