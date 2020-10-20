@@ -1,207 +1,365 @@
+NAME
+====
 
+**InfernoEmbedded Softdevices**
 
- **InfernoEmbedded Softdevices** - RGBW Controllers - Switch Masters - Firmware Updater
+:   \- RGBW Controllers - Switch Masters - Firmware Updater
 
-## SYNOPSIS
- Software-implemented devices based on https://github.com/InfernoEmbedded/onewire-softdevice
+SYNOPSIS
+========
 
- **ED** [.]XXXXXXXXXXXX[XX][/[ **device** | **version** | **status** | **enter_firmware_update** | **address** | **crc8** | **id** | **locator** | **r_address** | **r_id** | **r_locator** | **type** ]]
+Software-implemented devices based on
+https://github.com/InfernoEmbedded/onewire-softdevice
 
-## FAMILY CODE
+**ED** \[.\]XXXXXXXXXXXX\[XX\]\[/\[ **device** \| **version** \|
+**status** \| **enter_firmware_update** \| **address** \| **crc8** \|
+**id** \| **locator** \| **r_address** \| **r_id** \| **r_locator** \|
+**type** \]\]
 
+FAMILY CODE
+===========
 
- _ED_
+*ED*
 
-## GENERIC PROPERTIES
- These properties are applicable to all Inferno Embedded softdevices.
+GENERIC PROPERTIES
+==================
 
-### device
- _read-only, ascii text_  
- The type of InfernoEmbedded Softdevice detected.
+These properties are applicable to all Inferno Embedded softdevices.
 
-### version
- _read-only, integer_  
- The version number reported by the device.
+device
+------
 
-### status
- _read-only, integer_  
- The 64 bit status register of the device.
+*read-only, ascii text*\
+The type of InfernoEmbedded Softdevice detected.
 
-### enter_firmware_update
- _write-only, yes-no_  
- Write anything to reboot the device into the bootloader for firmware update. This may also be forced if you have physical access to the device by shorting SWCLK to ground on the device's programming header when powering up the device. 
+version
+-------
 
-## FIRMWARE UPDATER PROPERTIES
- These properties are available when the device has entered firmware update mode. 
+*read-only, integer*\
+The version number reported by the device.
 
-### firmware_bootloader_size
- _read-only, integer_  
- The reserved size for the bootloader.
+status
+------
 
-### firmware_range
- _read-only, ascii text_  
- The range of addresses available for the application (0xNNNN-0xNNNN).
+*read-only, integer*\
+The 64 bit status register of the device.
 
-### erase_firmware
- _write-only, yes-no_  
- Write anything to erase the current application and prepare the device to accept a new firmware.
+enter_firmware_update
+---------------------
 
-### update_firmware
- _write-only, binary data_  
- Write the binary data for a firmware update here to reprogram the device after erasing.
+*write-only, yes-no*\
+Write anything to reboot the device into the bootloader for firmware
+update. This may also be forced if you have physical access to the
+device by shorting SWCLK to ground on the device\'s programming header
+when powering up the device.
 
-### exit_firmware_update
- _write-only, yes-no_  
- Write anything to exit firmware update and start the application. 
+FIRMWARE UPDATER PROPERTIES
+===========================
 
-## RGBW CONTROLLER PROPERTIES
- These controllers control a number of channels of RGBW lights.
+These properties are available when the device has entered firmware
+update mode.
 
-### rgbw_all_off
- _write-only, yes-no_  
- Write anything to turn off all channels
+firmware_bootloader_size
+------------------------
 
-### rgbw_channels
- _read-only, integer_  
- The number of RGBW channels supported by this device.
+*read-only, integer*\
+The reserved size for the bootloader.
 
-### rgbw_channelNN
- _read-write, ascii text_  
- Set the current value of channel NN, as: RRR,GGG,BBB,WWW,nnn  where:   RRR,GGG,BBB,WWW is the red, green, blue values respectively (0-255)   nnn is the time to fade from the current colour to the new one, in milliseconds (0-16M). On read, this is time remaining for the current fade to complete. 
+firmware_range
+--------------
 
-## SWITCH MASTERS
- These devices have a number of indicator LEDs, switch inputs and relay outputs. Each are grouped into ports of a certain number of channels. 
+*read-only, ascii text*\
+The range of addresses available for the application (0xNNNN-0xNNNN).
 
-### switch_ports
- _read-only, integer_  
- The number of switch ports available.
+erase_firmware
+--------------
 
-### switch_channels
- _read-only, integer_  
- The number of channels available per switch port.
+*write-only, yes-no*\
+Write anything to erase the current application and prepare the device
+to accept a new firmware.
 
-### switch_refresh_activations
- _write-only, yes-no_  
- Write anything here to update the values of all switch ports from the device.
+update_firmware
+---------------
 
-### switch_portN
- _read-only, ascii text_  
- The last fetched state for the port (use switch_refresh_activations to fetch the state). Formatted as "channel0,channel1...channelN", where each channel is '0' or '1' depending on whether it is activated.
+*write-only, binary data*\
+Write the binary data for a firmware update here to reprogram the device
+after erasing.
 
-### set_switch_type
- _write-only, ascii text_  
- Sets the type of switch connected to the device. Format "port,channel,type" where port and channel are integer IDs, and type is:  
-   0 Toggle switch to VCC with pull-downs enabled on the device   1 Toggle switch to Gnd with pull-ups enabled on the device   2 Momentary switch to VCC with pull-downs enabled on the device   3 Momentary switch to Gnd with pull-ups enabled on the device
+exit_firmware_update
+--------------------
 
-### led_ports
- _read-only, integer_  
- The number of LED ports available.
+*write-only, yes-no*\
+Write anything to exit firmware update and start the application.
 
-### led_channels
- _read-only, integer_  
- The number of channels available per LED port.
+RGBW CONTROLLER PROPERTIES
+==========================
 
-### led_portN
- _read-write, ascii text_  
- The state for the port. Formatted as "channel0,channel1...channelN", where each channel is '0' or '1' depending on whether the LED is lit.
+These controllers control a number of channels of RGBW lights.
 
-### relay_ports
- _read-only, integer_  
- The number of relay ports available.
+rgbw_all_off
+------------
 
-### relay_channels
- _read-only, integer_  
- The number of channels available per relay port.
+*write-only, yes-no*\
+Write anything to turn off all channels
 
-### relay_portN
- _read-write, ascii text_  
- The state for the port. Formatted as "channel0,channel1...channelN", where each channel is '0' or '1' depending on whether the relay is activated.
+rgbw_channels
+-------------
 
-### relay_modeN
- _read-write, ascii text_  
- The mode for each relay on the port. Formatted as "channel0,channel1...channelN", where each channel is one of the following modes:  
-   0 Channel operates independently   1 Channel operates as a member of an even/odd pair  
- If the channels are operated as pairs, the even numbered relay is activated when the even numbered channel is turned on, and the odd numbered relay is activated when the even numbered channel is turned off. The odd numbered channel has no effect. This is useful when controlling devices such as roller shutters, projector screens and air conditioning dampers, which require one relay to be activated to open, and another to close.
+*read-only, integer*\
+The number of RGBW channels supported by this device.
 
-### relay_timeoutN
- _read-write, ascii text_  
- The timeout for each relay on the port. Formatted as "channel0,channel1...channelN", where each channel is an integer (0-255) representing the number of seconds the relay will remain activated when operating as an even/odd pair.  
+rgbw_channelNN
+--------------
 
-## ADDRESSING
- All 1-wire devices are factory assigned a unique 64-bit address. This address is of the form:
+*read-write, ascii text*\
+Set the current value of channel NN, as: RRR,GGG,BBB,WWW,nnn where:
+RRR,GGG,BBB,WWW is the red, green, blue values respectively (0-255) nnn
+is the time to fade from the current colour to the new one, in
+milliseconds (0-16M). On read, this is time remaining for the current
+fade to complete.
 
- **Family Code** 8 bits
+SWITCH MASTERS
+==============
 
- **Address** 48 bits
+These devices have a number of indicator LEDs, switch inputs and relay
+outputs. Each are grouped into ports of a certain number of channels.
 
- **CRC** 8 bits
+switch_ports
+------------
 
+*read-only, integer*\
+The number of switch ports available.
 
+switch_channels
+---------------
 
- Addressing under OWFS is in hexadecimal, of form:
+*read-only, integer*\
+The number of channels available per switch port.
 
- **01.123456789ABC**
+switch_refresh_activations
+--------------------------
 
- where **01** is an example 8-bit family code, and **12345678ABC** is an example 48 bit address.
+*write-only, yes-no*\
+Write anything here to update the values of all switch ports from the
+device.
 
- The dot is optional, and the CRC code can included. If included, it must be correct.
+switch_portN
+------------
 
-## SEE ALSO
+*read-only, ascii text*\
+The last fetched state for the port (use switch_refresh_activations to
+fetch the state). Formatted as \"channel0,channel1\...channelN\", where
+each channel is \'0\' or \'1\' depending on whether it is activated.
 
+set_switch_type
+---------------
 
-### Programs
- **[owfs (1)](owfs)** **[owhttpd (1)](owhttpd)** **[owftpd (1)](owftpd)** **[owserver (1)](owserver)** **[owdir (1)](owdir)** **[owread (1)](owread)** **[owwrite (1)](owwrite)** **[owpresent (1)](owpresent)** **[owtap (1)](owtap)**
+*write-only, ascii text*\
+Sets the type of switch connected to the device. Format
+\"port,channel,type\" where port and channel are integer IDs, and type
+is:\
+0 Toggle switch to VCC with pull-downs enabled on the device 1 Toggle
+switch to Gnd with pull-ups enabled on the device 2 Momentary switch to
+VCC with pull-downs enabled on the device 3 Momentary switch to Gnd with
+pull-ups enabled on the device
 
-### Configuration and testing
- **[owfs (5)](owfs)** **[owfs.aliasfile (5)](owfs.aliasfile)** **[owtap (1)](owtap)** **[owmon (1)](owmon)**
+led_ports
+---------
 
-### Language bindings
- **[owtcl (3)](owtcl)** **[owperl (3)](owperl)** **[owcapi (3)](owcapi)**
+*read-only, integer*\
+The number of LED ports available.
 
-### Clocks
- **[DS1427 (3)](DS1427)** **[DS1904 (3)](DS1904)** **[DS1994 (3)](DS1994)** **[DS2404 (3)](DS2404)** **[DS2404S (3)](DS2404S)** **[DS2415 (3)](DS2415)** **[DS2417 (3)](DS2417)**
+led_channels
+------------
 
-### ID
- **[DS2401 (3)](DS2401)** **[DS2411 (3)](DS2411)** **[DS1990A (3)](DS1990A)**
+*read-only, integer*\
+The number of channels available per LED port.
 
-### Memory
- **[DS1982 (3)](DS1982)** **[DS1985 (3)](DS1985)** **[DS1986 (3)](DS1986)** **[DS1991 (3)](DS1991)** **[DS1992 (3)](DS1992)** **[DS1993 (3)](DS1993)** **[DS1995 (3)](DS1995)** **[DS1996 (3)](DS1996)** **[DS2430A (3)](DS2430A)** **[DS2431 (3)](DS2431)** **[DS2433 (3)](DS2433)** **[DS2502 (3)](DS2502)** **[DS2506 (3)](DS2506)** **[DS28E04 (3)](DS28E04)** **[DS28EC20 (3)](DS28EC20)**
+led_portN
+---------
 
-### Switches
- **[DS2405 (3)](DS2405)** **[DS2406 (3)](DS2406)** **[DS2408 (3)](DS2408)** **[DS2409 (3)](DS2409)** **[DS2413 (3)](DS2413)** **[DS28EA00 (3)](DS28EA00)** **[InfernoEmbedded (3)](InfernoEmbedded)**
+*read-write, ascii text*\
+The state for the port. Formatted as \"channel0,channel1\...channelN\",
+where each channel is \'0\' or \'1\' depending on whether the LED is
+lit.
 
-### Temperature
- **[DS1822 (3)](DS1822)** **[DS1825 (3)](DS1825)** **[DS1820 (3)](DS1820)** **[DS18B20 (3)](DS18B20)** **[DS18S20 (3)](DS18S20)** **[DS1920 (3)](DS1920)** **[DS1921 (3)](DS1921)** **[DS1821 (3)](DS1821)** **[DS28EA00 (3)](DS28EA00)** **[DS28E04 (3)](DS28E04)** **[EDS0064 (3)](EDS0064)** **[EDS0065 (3)](EDS0065)** **[EDS0066 (3)](EDS0066)** **[EDS0067 (3)](EDS0067)** **[EDS0068 (3)](EDS0068)** **[EDS0071 (3)](EDS0071)** **[EDS0072 (3)](EDS0072)** **[MAX31826 (3)](MAX31826)**
+relay_ports
+-----------
 
-### Humidity
- **[DS1922 (3)](DS1922)** **[DS2438 (3)](DS2438)** **[EDS0065 (3)](EDS0065)** **[EDS0068 (3)](EDS0068)**
+*read-only, integer*\
+The number of relay ports available.
 
-### Voltage
- **[DS2450 (3)](DS2450)**
+relay_channels
+--------------
 
-### Resistance
- **[DS2890 (3)](DS2890)**
+*read-only, integer*\
+The number of channels available per relay port.
 
-### Multifunction (current, voltage, temperature)
- **[DS2436 (3)](DS2436)** **[DS2437 (3)](DS2437)** **[DS2438 (3)](DS2438)** **[DS2751 (3)](DS2751)** **[DS2755 (3)](DS2755)** **[DS2756 (3)](DS2756)** **[DS2760 (3)](DS2760)** **[DS2770 (3)](DS2770)** **[DS2780 (3)](DS2780)** **[DS2781 (3)](DS2781)** **[DS2788 (3)](DS2788)** **[DS2784 (3)](DS2784)**
+relay_portN
+-----------
 
-### Counter
- **[DS2423 (3)](DS2423)**
+*read-write, ascii text*\
+The state for the port. Formatted as \"channel0,channel1\...channelN\",
+where each channel is \'0\' or \'1\' depending on whether the relay is
+activated.
 
-### LCD Screen
- **[LCD (3)](LCD)** **[DS2408 (3)](DS2408)**
+relay_modeN
+-----------
 
-### Crypto
- **[DS1977 (3)](DS1977)**
+*read-write, ascii text*\
+The mode for each relay on the port. Formatted as
+\"channel0,channel1\...channelN\", where each channel is one of the
+following modes:\
+0 Channel operates independently 1 Channel operates as a member of an
+even/odd pair\
+If the channels are operated as pairs, the even numbered relay is
+activated when the even numbered channel is turned on, and the odd
+numbered relay is activated when the even numbered channel is turned
+off. The odd numbered channel has no effect. This is useful when
+controlling devices such as roller shutters, projector screens and air
+conditioning dampers, which require one relay to be activated to open,
+and another to close.
 
-### Pressure
- **[DS2406 (3)](DS2406)** **[TAI8570 (3)](TAI8570)** **[EDS0066 (3)](EDS0066)** **[EDS0068 (3)](EDS0068)**
+relay_timeoutN
+--------------
 
-### Moisture
- **[EEEF (3)](EEEF)** **[DS2438 (3)](DS2438)**
+*read-write, ascii text*\
+The timeout for each relay on the port. Formatted as
+\"channel0,channel1\...channelN\", where each channel is an integer
+(0-255) representing the number of seconds the relay will remain
+activated when operating as an even/odd pair.
 
-## AVAILABILITY
- https://github.com/InfernoEmbedded/onewire-softdevice
+ADDRESSING
+==========
 
-## AUTHOR
- Alastair D'Silva (alastair@d-silva.org) 
+All 1-wire devices are factory assigned a unique 64-bit address. This
+address is of the form:
+
+**Family Code**
+
+:   8 bits
+
+**Address**
+
+:   48 bits
+
+**CRC**
+
+:   8 bits
+
+Addressing under OWFS is in hexadecimal, of form:
+
+> **01.123456789ABC**
+
+where **01** is an example 8-bit family code, and **12345678ABC** is an
+example 48 bit address.
+
+The dot is optional, and the CRC code can included. If included, it must
+be correct.
+
+SEE ALSO
+========
+
+Programs
+--------
+
+**owfs (1) owhttpd (1) owftpd (1) owserver (1)** **owdir (1) owread (1)
+owwrite (1) owpresent (1)** **owtap (1)**
+
+Configuration and testing
+-------------------------
+
+**owfs (5) owfs.aliasfile (5) owtap (1) owmon (1)**
+
+Language bindings
+-----------------
+
+**owtcl (3) owperl (3) owcapi (3)**
+
+Clocks
+------
+
+**DS1427 (3) DS1904 (3) DS1994 (3) DS2404 (3) DS2404S (3) DS2415 (3)
+DS2417 (3)**
+
+ID
+--
+
+**DS2401 (3) DS2411 (3) DS1990A (3)**
+
+Memory
+------
+
+**DS1982 (3) DS1985 (3) DS1986 (3) DS1991 (3) DS1992 (3) DS1993 (3)
+DS1995 (3) DS1996 (3) DS2430A (3) DS2431 (3) DS2433 (3) DS2502 (3)
+DS2506 (3) DS28E04 (3) DS28EC20 (3)**
+
+Switches
+--------
+
+**DS2405 (3) DS2406 (3) DS2408 (3) DS2409 (3) DS2413 (3) DS28EA00 (3)
+InfernoEmbedded (3)**
+
+Temperature
+-----------
+
+**DS1822 (3) DS1825 (3) DS1820 (3) DS18B20 (3) DS18S20 (3) DS1920 (3)
+DS1921 (3) DS1821 (3) DS28EA00 (3) DS28E04 (3) EDS0064 (3) EDS0065 (3)
+EDS0066 (3) EDS0067 (3) EDS0068 (3) EDS0071 (3) EDS0072 (3) MAX31826
+(3)**
+
+Humidity
+--------
+
+**DS1922 (3) DS2438 (3) EDS0065 (3) EDS0068 (3)**
+
+Voltage
+-------
+
+**DS2450 (3)**
+
+Resistance
+----------
+
+**DS2890 (3)**
+
+Multifunction (current, voltage, temperature)
+---------------------------------------------
+
+**DS2436 (3) DS2437 (3) DS2438 (3) DS2751 (3) DS2755 (3) DS2756 (3)
+DS2760 (3) DS2770 (3) DS2780 (3) DS2781 (3) DS2788 (3) DS2784 (3)**
+
+Counter
+-------
+
+**DS2423 (3)**
+
+LCD Screen
+----------
+
+**LCD (3) DS2408 (3)**
+
+Crypto
+------
+
+**DS1977 (3)**
+
+Pressure
+--------
+
+**DS2406 (3) TAI8570 (3) EDS0066 (3) EDS0068 (3)**
+
+Moisture
+--------
+
+**EEEF (3) DS2438 (3)**
+
+AVAILABILITY
+============
+
+https://github.com/InfernoEmbedded/onewire-softdevice
+
+AUTHOR
+======
+
+Alastair D\'Silva (alastair\@d-silva.org)

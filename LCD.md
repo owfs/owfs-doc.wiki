@@ -1,210 +1,377 @@
- **LCD** - LCD controller
+NAME
+====
+
+**LCD** - LCD controller
 
-## SYNOPSIS
- 1-wire LCD controller by Louis Swart
+SYNOPSIS
+========
 
- **FF** [.]XXXXXXXXXXXX[XX][/[ **backlight** | **counters.[0-3|ALL]** | **cumulative.[0-3|ALL]** | **branch.[0-1|ALL]** | **data** | **gpio.[0-3|ALL]** | **LCDon** | **line16.[0-3|ALL]** | **line20.[0-3|ALL]** | **line40.[0|1|ALL]** | **memory** | **register** | **screen16** | **screen20** | **screen40** | **version** | **address** | **crc8** | **id** | **locator** | **r_address** | **r_id** | **r_locator** | **type** ]]
+1-wire LCD controller by Louis Swart
 
-## FAMILY CODE
+**FF** \[.\]XXXXXXXXXXXX\[XX\]\[/\[ **backlight** \|
+**counters.\[0-3\|ALL\]** \| **cumulative.\[0-3\|ALL\]** \|
+**branch.\[0-1\|ALL\]** \| **data** \| **gpio.\[0-3\|ALL\]** \|
+**LCDon** \| **line16.\[0-3\|ALL\]** \| **line20.\[0-3\|ALL\]** \|
+**line40.\[0\|1\|ALL\]** \| **memory** \| **register** \| **screen16**
+\| **screen20** \| **screen40** \| **version** \| **address** \|
+**crc8** \| **id** \| **locator** \| **r_address** \| **r_id** \|
+**r_locator** \| **type** \]\]
 
+FAMILY CODE
+===========
 
- _FF_
+*FF*
 
-## SPECIAL PROPERTIES
+SPECIAL PROPERTIES
+==================
 
+backlight
+---------
 
-### backlight
- _write-only,yes-no_  
- Write a non-zero value to turn on the LCD backlight. Write zero to turn off.
+*write-only,yes-no*\
+Write a non-zero value to turn on the LCD backlight. Write zero to turn
+off.
 
-### counters[0-3,ALL]
- _read-only,unsigned integer_  
- Read the number of times the gpio has been externally changed. If wired to a push switch, will count twice per button press. The LCD firmware resets all the counter when any one is read. Use the _ALL_ extension to read them all, simultaneously, or use the _cumulative_ property instead.  
- _ALL_ is an aggregate of the properties, comma separated. Read atomically.
+counters\[0-3,ALL\]
+-------------------
 
-### cumulative[0-3,ALL]
- _read-write,unsigned integer_  
- Cumulative sum of the _counters_ property. To reset, write a zero. The cumulative counter can have any value written, which allows preservation of counts across program restarts if the value at program termination is stored.  
- Reading _cumulative_ will reset the _counters_ property. All the cumulative counters will be updated so that no counts will be lost. Reads of _counters_ can be interspersed without losing _cumulative_ accuracy.  
- Note: _cumulative_ requires the _caching_ system be compiled into libow.  
- _ALL_ is an aggregate of the properties, comma separated.
+*read-only,unsigned integer*\
+Read the number of times the gpio has been externally changed. If wired
+to a push switch, will count twice per button press. The LCD firmware
+resets all the counter when any one is read. Use the *ALL* extension to
+read them all, simultaneously, or use the *cumulative* property
+instead.\
+*ALL* is an aggregate of the properties, comma separated. Read
+atomically.
 
-### data
- _read-write,unsigned int_  
- Contents of the LCD data byte (see datasheet). Not usually needed.
+cumulative\[0-3,ALL\]
+---------------------
 
-### LCDon
- _write-only,yes-no_  
- Write a non-zero value to turn on the LCD screen (also clears). Write a zero to turn off.
+*read-write,unsigned integer*\
+Cumulative sum of the *counters* property. To reset, write a zero. The
+cumulative counter can have any value written, which allows preservation
+of counts across program restarts if the value at program termination is
+stored.\
+Reading *cumulative* will reset the *counters* property. All the
+cumulative counters will be updated so that no counts will be lost.
+Reads of *counters* can be interspersed without losing *cumulative*
+accuracy.\
+Note: *cumulative* requires the *caching* system be compiled into
+libow.\
+*ALL* is an aggregate of the properties, comma separated.
 
-### line16[0-3,ALL] line20[0-3,ALL] line40[0-1,ALL]
- _write-only,ascii_  
- Write text to the LCD screen. Assumes 16/20/40 char width. (Cannot be determined from controller).  
- _ALL_ is an aggregate of the properties, comma separated. Each is set in turn.
+data
+----
 
-### memory
- _read-write,binary_  
- 112 bytes of on-board memory.
+*read-write,unsigned int*\
+Contents of the LCD data byte (see datasheet). Not usually needed.
 
-### register
- _read-write,unsigned int_  
- Contents of the LCD register (see datasheet). Not usually needed.
+LCDon
+-----
 
-### screen16 screen20 screen40
- _write-only,ascii_  
- Write text to the LCD screen. Assumes 16/20/40 char width. (Cannot be determined from controller).  
+*write-only,yes-no*\
+Write a non-zero value to turn on the LCD screen (also clears). Write a
+zero to turn off.
 
+line16\[0-3,ALL\] line20\[0-3,ALL\] line40\[0-1,ALL\]
+-----------------------------------------------------
 
-### version
- _read-only,ascii_  
- Self-reported LCD controller version. 16 bytes.
+*write-only,ascii*\
+Write text to the LCD screen. Assumes 16/20/40 char width. (Cannot be
+determined from controller).\
+*ALL* is an aggregate of the properties, comma separated. Each is set in
+turn.
 
-## STANDARD PROPERTIES
+memory
+------
 
+*read-write,binary*\
+112 bytes of on-board memory.
 
-### address
+register
+--------
 
+*read-write,unsigned int*\
+Contents of the LCD register (see datasheet). Not usually needed.
 
-### r_address
- _read-only, ascii_  
- The entire 64-bit unique ID. Given as upper case hexadecimal digits (0-9A-F).  
- _address_ starts with the _family_ code  
- _r address_ is the _address_ in reverse order, which is often used in other applications and labeling.
+screen16 screen20 screen40
+--------------------------
 
-### crc8
- _read-only, ascii_  
- The 8-bit error correction portion. Uses cyclic redundancy check. Computed from the preceding 56 bits of the unique ID number. Given as upper case hexadecimal digits (0-9A-F).
+*write-only,ascii*\
+Write text to the LCD screen. Assumes 16/20/40 char width. (Cannot be
+determined from controller).\
 
-### family
- _read-only, ascii_  
- The 8-bit family code. Unique to each _type_ of device. Given as upper case hexadecimal digits (0-9A-F).
+version
+-------
 
-### id
+*read-only,ascii*\
+Self-reported LCD controller version. 16 bytes.
 
+STANDARD PROPERTIES
+===================
 
-### r_id
- _read-only, ascii_  
- The 48-bit middle portion of the unique ID number. Does not include the family code or CRC. Given as upper case hexadecimal digits (0-9A-F).  
- _r id_ is the _id_ in reverse order, which is often used in other applications and labeling.
+address
+-------
 
-### locator
+r_address
+---------
 
+*read-only, ascii*\
+The entire 64-bit unique ID. Given as upper case hexadecimal digits
+(0-9A-F).\
+*address* starts with the *family* code\
+*r address* is the *address* in reverse order, which is often used in
+other applications and labeling.
 
-### r_locator
- _read-only, ascii_  
- Uses an extension of the 1-wire design from iButtonLink company that associated 1-wire physical connections with a unique 1-wire code. If the connection is behind a **Link Locator** the _locator will show a unique 8-byte number (16 character hexadecimal) starting with family code FE._  
- If no **Link Locator** is between the device and the master, the _locator_ field will be all FF.  
- _r locator_ is the _locator_ in reverse order.
+crc8
+----
 
-### present (DEPRECATED)
- _read-only, yes-no_  
- Is the device currently _present_ on the 1-wire bus?
+*read-only, ascii*\
+The 8-bit error correction portion. Uses cyclic redundancy check.
+Computed from the preceding 56 bits of the unique ID number. Given as
+upper case hexadecimal digits (0-9A-F).
 
-### type
- _read-only, ascii_  
- Part name assigned by Dallas Semi. E.g. _DS2401_ Alternative packaging (iButton vs chip) will not be distiguished.
+family
+------
+
+*read-only, ascii*\
+The 8-bit family code. Unique to each *type* of device. Given as upper
+case hexadecimal digits (0-9A-F).
+
+id
+--
+
+r_id
+----
 
-## ALARMS
- None implemented.
+*read-only, ascii*\
+The 48-bit middle portion of the unique ID number. Does not include the
+family code or CRC. Given as upper case hexadecimal digits (0-9A-F).\
+*r id* is the *id* in reverse order, which is often used in other
+applications and labeling.
 
-## DESCRIPTION
+locator
+-------
 
+r_locator
+---------
 
-### 1-Wire
- _1-wire _ is a wiring protocol and series of devices designed and manufactured by Dallas Semiconductor, Inc. The bus is a low-power low-speed low-connector scheme where the data line can also provide power.
+*read-only, ascii*\
+Uses an extension of the 1-wire design from iButtonLink company that
+associated 1-wire physical connections with a unique 1-wire code. If the
+connection is behind a **Link Locator** the *locator will show a unique
+8-byte number (16 character hexadecimal) starting with family code FE.*\
+If no **Link Locator** is between the device and the master, the
+*locator* field will be all FF.\
+*r locator* is the *locator* in reverse order.
 
- Each device is uniquely and unalterably numbered during manufacture. There are a wide variety of devices, including memory, sensors (humidity, temperature, voltage, contact, current), switches, timers and data loggers. More complex devices (like thermocouple sensors) can be built with these basic devices. There are also 1-wire devices that have encryption included.
+present (DEPRECATED)
+--------------------
 
- The 1-wire scheme uses a single  _bus master_ and multiple _slaves_ on the same wire. The bus master initiates all communication. The slaves can be  individually discovered and addressed using their unique ID.
+*read-only, yes-no*\
+Is the device currently *present* on the 1-wire bus?
 
- Bus masters come in a variety of configurations including serial, parallel, i2c, network or USB adapters.
+type
+----
 
-### OWFS design
- _OWFS_ is a suite of programs that designed to make the 1-wire bus and its devices easily accessible. The underlying principle is to create a virtual filesystem, with the unique ID being the directory, and the individual properties of the device are represented as simple files that can be read and written. .PP  Details of the individual slave or master design are hidden behind a consistent interface. The goal is to  provide an easy set of tools for a software designer to create monitoring or control applications. There  are some performance enhancements in the implementation, including data caching, parallel access to bus  masters, and aggregation of device communication. Still the fundamental goal has been ease of use, flexibility and correctness rather than speed.
+*read-only, ascii*\
+Part name assigned by Dallas Semi. E.g. *DS2401* Alternative packaging
+(iButton vs chip) will not be distiguished.
 
-### LCD
- The **[LCD (3)](LCD)** controller is a microprocessor driven device that simulates the operation of 1-wire devices. It's creator has arbitrarily chosen the _family code_ FF. The controller requires external power. Full details are available from the designer.  
- The main draw of the **LCD** controller is as any easy way to provide output to users.
+ALARMS
+======
 
-## ADDRESSING
- All 1-wire devices are factory assigned a unique 64-bit address. This address is of the form:
+None implemented.
 
- **Family Code** 8 bits
+DESCRIPTION
+===========
 
- **Address** 48 bits
+1-Wire
+------
 
- **CRC** 8 bits
+*1-wire* is a wiring protocol and series of devices designed and
+manufactured by Dallas Semiconductor, Inc. The bus is a low-power
+low-speed low-connector scheme where the data line can also provide
+power.
 
+Each device is uniquely and unalterably numbered during manufacture.
+There are a wide variety of devices, including memory, sensors
+(humidity, temperature, voltage, contact, current), switches, timers and
+data loggers. More complex devices (like thermocouple sensors) can be
+built with these basic devices. There are also 1-wire devices that have
+encryption included.
 
+The 1-wire scheme uses a single *bus master* and multiple *slaves* on
+the same wire. The bus master initiates all communication. The slaves
+can be individually discovered and addressed using their unique ID.
 
- Addressing under OWFS is in hexadecimal, of form:
+Bus masters come in a variety of configurations including serial,
+parallel, i2c, network or USB adapters.
 
- **01.123456789ABC**
+OWFS design
+-----------
 
- where **01** is an example 8-bit family code, and **12345678ABC** is an example 48 bit address.
+*OWFS* is a suite of programs that designed to make the 1-wire bus and
+its devices easily accessible. The underlying principle is to create a
+virtual filesystem, with the unique ID being the directory, and the
+individual properties of the device are represented as simple files that
+can be read and written.
 
- The dot is optional, and the CRC code can included. If included, it must be correct.
+Details of the individual slave or master design are hidden behind a
+consistent interface. The goal is to provide an easy set of tools for a
+software designer to create monitoring or control applications. There
+are some performance enhancements in the implementation, including data
+caching, parallel access to bus masters, and aggregation of device
+communication. Still the fundamental goal has been ease of use,
+flexibility and correctness rather than speed.
 
-## DATASHEET
-  
- Available from http://www.louisswart.co.za/1-Wire_index.html
+LCD
+---
 
-## SEE ALSO
+The **LCD (3)** controller is a microprocessor driven device that
+simulates the operation of 1-wire devices. It\'s creator has arbitrarily
+chosen the *family code* FF. The controller requires external power.
+Full details are available from the designer.\
+The main draw of the **LCD** controller is as any easy way to provide
+output to users.
 
+ADDRESSING
+==========
 
-### Programs
- **[owfs (1)](owfs)** **[owhttpd (1)](owhttpd)** **[owftpd (1)](owftpd)** **[owserver (1)](owserver)** **[owdir (1)](owdir)** **[owread (1)](owread)** **[owwrite (1)](owwrite)** **[owpresent (1)](owpresent)** **[owtap (1)](owtap)**
+All 1-wire devices are factory assigned a unique 64-bit address. This
+address is of the form:
 
-### Configuration and testing
- **[owfs (5)](owfs)** **[owfs.aliasfile (5)](owfs.aliasfile)** **[owtap (1)](owtap)** **[owmon (1)](owmon)**
+**Family Code**
 
-### Language bindings
- **[owtcl (3)](owtcl)** **[owperl (3)](owperl)** **[owcapi (3)](owcapi)**
+:   8 bits
 
-### Clocks
- **[DS1427 (3)](DS1427)** **[DS1904 (3)](DS1904)** **[DS1994 (3)](DS1994)** **[DS2404 (3)](DS2404)** **[DS2404S (3)](DS2404S)** **[DS2415 (3)](DS2415)** **[DS2417 (3)](DS2417)**
+**Address**
 
-### ID
- **[DS2401 (3)](DS2401)** **[DS2411 (3)](DS2411)** **[DS1990A (3)](DS1990A)**
+:   48 bits
 
-### Memory
- **[DS1982 (3)](DS1982)** **[DS1985 (3)](DS1985)** **[DS1986 (3)](DS1986)** **[DS1991 (3)](DS1991)** **[DS1992 (3)](DS1992)** **[DS1993 (3)](DS1993)** **[DS1995 (3)](DS1995)** **[DS1996 (3)](DS1996)** **[DS2430A (3)](DS2430A)** **[DS2431 (3)](DS2431)** **[DS2433 (3)](DS2433)** **[DS2502 (3)](DS2502)** **[DS2506 (3)](DS2506)** **[DS28E04 (3)](DS28E04)** **[DS28EC20 (3)](DS28EC20)**
+**CRC**
 
-### Switches
- **[DS2405 (3)](DS2405)** **[DS2406 (3)](DS2406)** **[DS2408 (3)](DS2408)** **[DS2409 (3)](DS2409)** **[DS2413 (3)](DS2413)** **[DS28EA00 (3)](DS28EA00)** **[InfernoEmbedded (3)](InfernoEmbedded)**
+:   8 bits
 
-### Temperature
- **[DS1822 (3)](DS1822)** **[DS1825 (3)](DS1825)** **[DS1820 (3)](DS1820)** **[DS18B20 (3)](DS18B20)** **[DS18S20 (3)](DS18S20)** **[DS1920 (3)](DS1920)** **[DS1921 (3)](DS1921)** **[DS1821 (3)](DS1821)** **[DS28EA00 (3)](DS28EA00)** **[DS28E04 (3)](DS28E04)** **[EDS0064 (3)](EDS0064)** **[EDS0065 (3)](EDS0065)** **[EDS0066 (3)](EDS0066)** **[EDS0067 (3)](EDS0067)** **[EDS0068 (3)](EDS0068)** **[EDS0071 (3)](EDS0071)** **[EDS0072 (3)](EDS0072)** **[MAX31826 (3)](MAX31826)**
+Addressing under OWFS is in hexadecimal, of form:
 
-### Humidity
- **[DS1922 (3)](DS1922)** **[DS2438 (3)](DS2438)** **[EDS0065 (3)](EDS0065)** **[EDS0068 (3)](EDS0068)**
+> **01.123456789ABC**
 
-### Voltage
- **[DS2450 (3)](DS2450)**
+where **01** is an example 8-bit family code, and **12345678ABC** is an
+example 48 bit address.
 
-### Resistance
- **[DS2890 (3)](DS2890)**
+The dot is optional, and the CRC code can included. If included, it must
+be correct.
 
-### Multifunction (current, voltage, temperature)
- **[DS2436 (3)](DS2436)** **[DS2437 (3)](DS2437)** **[DS2438 (3)](DS2438)** **[DS2751 (3)](DS2751)** **[DS2755 (3)](DS2755)** **[DS2756 (3)](DS2756)** **[DS2760 (3)](DS2760)** **[DS2770 (3)](DS2770)** **[DS2780 (3)](DS2780)** **[DS2781 (3)](DS2781)** **[DS2788 (3)](DS2788)** **[DS2784 (3)](DS2784)**
+DATASHEET
+=========
 
-### Counter
- **[DS2423 (3)](DS2423)**
+\
+Available from http://www.louisswart.co.za/1-Wire_index.html
 
-### LCD Screen
- **[LCD (3)](LCD)** **[DS2408 (3)](DS2408)**
+SEE ALSO
+========
 
-### Crypto
- **[DS1977 (3)](DS1977)**
+Programs
+--------
 
-### Pressure
- **[DS2406 (3)](DS2406)** **[TAI8570 (3)](TAI8570)** **[EDS0066 (3)](EDS0066)** **[EDS0068 (3)](EDS0068)**
+**owfs (1) owhttpd (1) owftpd (1) owserver (1)** **owdir (1) owread (1)
+owwrite (1) owpresent (1)** **owtap (1)**
 
-### Moisture
- **[EEEF (3)](EEEF)** **[DS2438 (3)](DS2438)**
+Configuration and testing
+-------------------------
 
-## AVAILABILITY
- http://www.owfs.org
+**owfs (5) owfs.aliasfile (5) owtap (1) owmon (1)**
 
-## AUTHOR
- Paul Alfille (paul.alfille@gmail.com) 
+Language bindings
+-----------------
+
+**owtcl (3) owperl (3) owcapi (3)**
+
+Clocks
+------
+
+**DS1427 (3) DS1904 (3) DS1994 (3) DS2404 (3) DS2404S (3) DS2415 (3)
+DS2417 (3)**
+
+ID
+--
+
+**DS2401 (3) DS2411 (3) DS1990A (3)**
+
+Memory
+------
+
+**DS1982 (3) DS1985 (3) DS1986 (3) DS1991 (3) DS1992 (3) DS1993 (3)
+DS1995 (3) DS1996 (3) DS2430A (3) DS2431 (3) DS2433 (3) DS2502 (3)
+DS2506 (3) DS28E04 (3) DS28EC20 (3)**
+
+Switches
+--------
+
+**DS2405 (3) DS2406 (3) DS2408 (3) DS2409 (3) DS2413 (3) DS28EA00 (3)
+InfernoEmbedded (3)**
+
+Temperature
+-----------
+
+**DS1822 (3) DS1825 (3) DS1820 (3) DS18B20 (3) DS18S20 (3) DS1920 (3)
+DS1921 (3) DS1821 (3) DS28EA00 (3) DS28E04 (3) EDS0064 (3) EDS0065 (3)
+EDS0066 (3) EDS0067 (3) EDS0068 (3) EDS0071 (3) EDS0072 (3) MAX31826
+(3)**
+
+Humidity
+--------
+
+**DS1922 (3) DS2438 (3) EDS0065 (3) EDS0068 (3)**
+
+Voltage
+-------
+
+**DS2450 (3)**
+
+Resistance
+----------
+
+**DS2890 (3)**
+
+Multifunction (current, voltage, temperature)
+---------------------------------------------
+
+**DS2436 (3) DS2437 (3) DS2438 (3) DS2751 (3) DS2755 (3) DS2756 (3)
+DS2760 (3) DS2770 (3) DS2780 (3) DS2781 (3) DS2788 (3) DS2784 (3)**
+
+Counter
+-------
+
+**DS2423 (3)**
+
+LCD Screen
+----------
+
+**LCD (3) DS2408 (3)**
+
+Crypto
+------
+
+**DS1977 (3)**
+
+Pressure
+--------
+
+**DS2406 (3) TAI8570 (3) EDS0066 (3) EDS0068 (3)**
+
+Moisture
+--------
+
+**EEEF (3) DS2438 (3)**
+
+AVAILABILITY
+============
+
+http://www.owfs.org
+
+AUTHOR
+======
+
+Paul Alfille (paul.alfille\@gmail.com)

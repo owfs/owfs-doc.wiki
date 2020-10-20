@@ -1,220 +1,449 @@
- **owcapi** - easy C-language 1-wire interface
+NAME
+====
 
-## SYNOPSIS
- **libowcapi** library to link with your program
+**owcapi** - easy C-language 1-wire interface
 
-### Initialization
- **ssize_t OW_init(** _device name or full parameter string_ **)**  
- **ssize_t OW_init_args(** _int argc, char ** args_ **)**
+SYNOPSIS
+========
 
- The full set of initialization options is extensive. They correspond roughly to the command line options of **owfs (1)** **owhttpd (1)** and **owftpd (1)**
+**libowcapi** library to link with your program
 
-### Get data
- **int OW_present(** _const char * path_ **)**  
- **int OW_get(** _const char * path, char ** buffer, size_t * buffer_length_ **)**  
- **ssize_t OW_lread(** _const char * path, unsigned char * buffer, const size_t size, const off_t offset_ **)**
+Initialization
+--------------
 
-### Set data
- **ssize_t OW_put(** _const char * path, const char * buffer, size_t * buffer_length_ **)**  
- **ssize_t OW_lwrite(** _const char * path, const unsigned char * buffer, const size_t size, const off_t offset_ **)**
+**ssize_t OW_init(** *device name or full parameter string* **)**\
+**ssize_t OW_init_args(** *int argc, char \*\* args* **)**
 
-### Debug
- **void OW_set_error_level(** _const char *param_ **)**  
- **void OW_set_error_print(** _const char *param_ **)**
+The full set of initialization options is extensive. They correspond
+roughly to the command line options of **owfs (1)** **owhttpd (1)** and
+**owftpd (1)**
 
-### Close
- **void OW_finish(** _void_ **)**
+Get data
+--------
 
-## FUNCTIONS
+**int OW_present(** *const char \* path* **)**\
+**int OW_get(** *const char \* path, char \*\* buffer, size_t \*
+buffer_length* **)**\
+**ssize_t OW_lread(** *const char \* path, unsigned char \* buffer,
+const size_t size, const off_t offset* **)**
 
+Set data
+--------
 
-### OW_init
- _OW_init_string_ offers the full flexibility of the **owfs (1)** and **owhttpd (1)** command line.
+**ssize_t OW_put(** *const char \* path, const char \* buffer, size_t \*
+buffer_length* **)**\
+**ssize_t OW_lwrite(** *const char \* path, const unsigned char \*
+buffer, const size_t size, const off_t offset* **)**
 
- _Arguments_ Can be as simple as jus the device name, a full parameter specification. One or more device names (includes tcp, serial, usb...) and command line switches. See **owfs (1)** for full syntax.
+Debug
+-----
 
- _Returns_ 0 for success. \-1 on error and _errno_ will be set. _OW_finish_ does not need to be called if _OW_init_ fails.
+**void OW_set_error_level(** *const char \*param* **)**\
+**void OW_set_error_print(** *const char \*param* **)**
 
- _Sequence_ One of the _init_ functions must be called before accessing the 1-wire bus. _OW_finish_ is optional.
+Close
+-----
 
-### OW_init_args
- _OW_init_args_ offers the full flexibility of the **owfs (1)** and **owhttpd (1)** command line.
+**void OW_finish(** *void* **)**
 
- _Arguments_ One or more device names (includes tcp, serial, usb...) and command line switches. See **owfs (1)** for full syntax. Unlike _OW_init_string_ the arguments are in argv/argc format.
+FUNCTIONS
+=========
 
- _Returns_ 0 for success. \-1 on error and _errno_ will be set. _OW_finish_ does not need to be called if _OW_init_ fails.
+OW_init
+-------
 
- _Sequence_ One of the _init_ functions must be called before accessing the 1-wire bus. _OW_finish_ is optional.
+*OW_init_string* offers the full flexibility of the **owfs (1)** and
+**owhttpd (1)** command line.
 
-### OW_present
- _OW_present_ is used to check presence of a 1-wire device.
+*Arguments*
 
- _Arguments_ _path_ is the path to the directory or file (property).
+:   Can be as simple as jus the device name, a full parameter
+    specification. One or more device names (includes tcp, serial,
+    usb\...) and command line switches. See **owfs (1)** for full
+    syntax.
 
- _Returns_ 0 on success. \-1 on error (and _errno_ is set).
+*Returns*
 
- _Sequence_ One of the _init_ functions must be called before accessing the 1-wire bus. _OW_finish_ is optional.
+:   0 for success. -1 on error and *errno* will be set. *OW_finish* does
+    not need to be called if *OW_init* fails.
 
-### OW_get
- _OW_get_ is used to get directory listings and file contents. The results are put in a dynamically allocated buffer.
+*Sequence*
 
- _Arguments_ _path_ is the path to the directory or file (property). _*buffer_ returns a pointer to a buffer containing the directory (comma separated) or value. _buffer_length_ returns the length of the value/string in _buffer_
+:   One of the *init* functions must be called before accessing the
+    1-wire bus. *OW_finish* is optional.
 
- _Returns_ number of bytes on success. \-1 on error (and _errno_ is set).
+OW_init_args
+------------
 
- _Sequence_ One of the _init_ functions must be called before accessing the 1-wire bus. _OW_finish_ is optional.
+*OW_init_args* offers the full flexibility of the **owfs (1)** and
+**owhttpd (1)** command line.
 
- _Important note_ _buffer_ is allocated ( with malloc ) by _OW_get_ but must be freed in your program. See **malloc (3)** and **free (3)**
+*Arguments*
 
-### OW_lread
- _OW_lread_ is used to read 1-wire memory chips. Think of it as a combination of _lseek_ and _read_ It allows random-access to the memory, specifying location and length. Unlike _OW_get_ directories cannot be obtained and the buffer must be pre-allocated rather than allocated by the routine. _buffer_ must be at least _size_ length.
+:   One or more device names (includes tcp, serial, usb\...) and command
+    line switches. See **owfs (1)** for full syntax. Unlike
+    *OW_init_string* the arguments are in argv/argc format.
 
- _Arguments_ _path_ is the path to the file (property). _buffer_ is the (pre-allocated) memory area where the value will be placed. _size_ is the length of bytes requested. _offset_ is the position in file to start reading.
+*Returns*
 
- _Returns_ number of bytes on success. \-1 on error (and _errno_ is set).
+:   0 for success. -1 on error and *errno* will be set. *OW_finish* does
+    not need to be called if *OW_init* fails.
 
- _Sequence_ One of the _init_ functions must be called before accessing the 1-wire bus. _OW_finish_ is optional.
+*Sequence*
 
-### OW_put
- _OW_put_ is an easy way to write to 1-wire chips.
+:   One of the *init* functions must be called before accessing the
+    1-wire bus. *OW_finish* is optional.
 
- _Arguments_ _path_ is the path to the file (property). _buffer_ is the value to be written. _buffer_length_ is the length of the value _buffer._ _Returns_ number of bytes on success. \-1 on error (and _errno_ is set).
+OW_present
+----------
 
- _Sequence_ One of the _init_ functions must be called before accessing the 1-wire bus. _OW_finish_ is optional.
+*OW_present* is used to check presence of a 1-wire device.
 
-### OW_lwrite
- _OW_lwrite_ is the companion of _OW_lread._ It allows writing to arbitrary positions in 1-wire memory. Think of it as a combination of _lseek_ and _write._ _buffer_ must be at least _size_ length.
+*Arguments*
 
- _Arguments_ _path_ is the path to the file (property). _buffer_ is the data to be written. _size_ is the length of bytes to be written. _offset_ is the position in file to start writing.
+:   *path* is the path to the directory or file (property).
 
- _Returns_ number of bytes on success. \-1 on error (and _errno_ is set).
+*Returns*
 
- _Sequence_ One of the _init_ functions must be called before accessing the 1-wire bus. _OW_finish_ is optional.
+:   0 on success. -1 on error (and *errno* is set).
 
-### OW_set_error_level
- _OW_set_error_level_ sets the debug output to a certain level. 0 is default, and higher value gives more output.  
- (0=default, 1=err_connect, 2=err_call, 3=err_data, 4=err_detail, 5=err_debug, 6=err_beyond)
+*Sequence*
 
- _Arguments_ _params_ is the level. Should be an integer.
+:   One of the *init* functions must be called before accessing the
+    1-wire bus. *OW_finish* is optional.
 
- _Returns_ None
+OW_get
+------
 
- _Sequence_ One of the _init_ functions must be called before setting the level, since _init_ defaults to level 0.
+*OW_get* is used to get directory listings and file contents. The
+results are put in a dynamically allocated buffer.
 
-### OW_set_error_print
- _OW_set_error_print_ sets where the debug output should be directed. 0=mixed output, 1=syslog, 2=console.
+*Arguments*
 
- _Arguments_ _params_ is the level. Should be an integer between 0 and 2.
+:   *path* is the path to the directory or file (property). *\*buffer*
+    returns a pointer to a buffer containing the directory (comma
+    separated) or value. *buffer_length* returns the length of the
+    value/string in *buffer*
 
- _Returns_ None
+*Returns*
 
- _Sequence_ One of the _init_ functions must be called before setting the level, since _init_ defaults to 0 (mixed output).
+:   number of bytes on success. -1 on error (and *errno* is set).
 
-### OW_finish
- _OW_finish_ cleans up the _OWFS_ 1-wire routines, releases devices and memory.
+*Sequence*
 
- _Arguments_ None.
+:   One of the *init* functions must be called before accessing the
+    1-wire bus. *OW_finish* is optional.
 
- _Returns_ None
+*Important note*
 
- _Sequence_ _OW_finish_ is optional since cleanup is automatic on program exit.
+:   *buffer* is allocated ( with malloc ) by *OW_get* but must be freed
+    in your program. See **malloc (3)** and **free (3)**
 
-## "DESCRIPTION"
+OW_lread
+--------
 
+*OW_lread* is used to read 1-wire memory chips. Think of it as a
+combination of *lseek* and *read* It allows random-access to the memory,
+specifying location and length. Unlike *OW_get* directories cannot be
+obtained and the buffer must be pre-allocated rather than allocated by
+the routine. *buffer* must be at least *size* length.
 
-### 1-Wire
- _1-wire _ is a wiring protocol and series of devices designed and manufactured by Dallas Semiconductor, Inc. The bus is a low-power low-speed low-connector scheme where the data line can also provide power.
+*Arguments*
 
- Each device is uniquely and unalterably numbered during manufacture. There are a wide variety of devices, including memory, sensors (humidity, temperature, voltage, contact, current), switches, timers and data loggers. More complex devices (like thermocouple sensors) can be built with these basic devices. There are also 1-wire devices that have encryption included.
+:   *path* is the path to the file (property). *buffer* is the
+    (pre-allocated) memory area where the value will be placed. *size*
+    is the length of bytes requested. *offset* is the position in file
+    to start reading.
 
- The 1-wire scheme uses a single  _bus master_ and multiple _slaves_ on the same wire. The bus master initiates all communication. The slaves can be  individually discovered and addressed using their unique ID.
+*Returns*
 
- Bus masters come in a variety of configurations including serial, parallel, i2c, network or USB adapters.
+:   number of bytes on success. -1 on error (and *errno* is set).
 
-### OWFS design
- _OWFS_ is a suite of programs that designed to make the 1-wire bus and its devices easily accessible. The underlying principle is to create a virtual filesystem, with the unique ID being the directory, and the individual properties of the device are represented as simple files that can be read and written. .PP  Details of the individual slave or master design are hidden behind a consistent interface. The goal is to  provide an easy set of tools for a software designer to create monitoring or control applications. There  are some performance enhancements in the implementation, including data caching, parallel access to bus  masters, and aggregation of device communication. Still the fundamental goal has been ease of use, flexibility and correctness rather than speed.
+*Sequence*
 
-### libowcapi
- **libowcapi (1)** is an encapsulation of the full **libow** library for C programs.
+:   One of the *init* functions must be called before accessing the
+    1-wire bus. *OW_finish* is optional.
 
- **libowcapi (1)** allows a C program to use _OWFS_ principles (consistent naming scheme, multiple adapters, devices, and compatibility) directly from a C program. There are analogous modules for other programming languages:
+OW_put
+------
 
- _C_ libowcapi
+*OW_put* is an easy way to write to 1-wire chips.
 
- _perl_ owperl
+*Arguments*
 
- _php_ owphp
+:   *path* is the path to the file (property). *buffer* is the value to
+    be written. *buffer_length* is the length of the value *buffer.*
+    *Returns* number of bytes on success. -1 on error (and *errno* is
+    set).
 
- _python_ owpython
+*Sequence*
 
- _tcl_ owtcl
+:   One of the *init* functions must be called before accessing the
+    1-wire bus. *OW_finish* is optional.
 
-## EXAMPLE
- /* Simple directory listing -- no error checking */  
- #include <owcapi.h>  
- unsigned char * buf;  
- size_t s ;  
- OW_init("/dev/ttyS0");  
- OW_set_error_print("2");  
- OW_set_error_level("6");  
- OW_get("/",&buf,&s) ;  
- printf("Directory %s\n",buf);  
- free(buf);  
- OW_finish() ;
+OW_lwrite
+---------
 
-## SEE ALSO
+*OW_lwrite* is the companion of *OW_lread.* It allows writing to
+arbitrary positions in 1-wire memory. Think of it as a combination of
+*lseek* and *write.* *buffer* must be at least *size* length.
 
+*Arguments*
 
-### Programs
- **[owfs (1)](owfs)** **[owhttpd (1)](owhttpd)** **[owftpd (1)](owftpd)** **[owserver (1)](owserver)** **[owdir (1)](owdir)** **[owread (1)](owread)** **[owwrite (1)](owwrite)** **[owpresent (1)](owpresent)** **[owtap (1)](owtap)**
+:   *path* is the path to the file (property). *buffer* is the data to
+    be written. *size* is the length of bytes to be written. *offset* is
+    the position in file to start writing.
 
-### Configuration and testing
- **[owfs (5)](owfs)** **[owfs.aliasfile (5)](owfs.aliasfile)** **[owtap (1)](owtap)** **[owmon (1)](owmon)**
+*Returns*
 
-### Language bindings
- **[owtcl (3)](owtcl)** **[owperl (3)](owperl)** **[owcapi (3)](owcapi)**
+:   number of bytes on success. -1 on error (and *errno* is set).
 
-### Clocks
- **[DS1427 (3)](DS1427)** **[DS1904(3) DS1994](DS1904(3))** **[(3) DS2404]((3))** **[(3) DS2404S]((3))** **[(3) DS2415]((3))** **[(3) DS2417]((3))** **(3)**
+*Sequence*
 
-### ID
- **[DS2401 (3)](DS2401)** **[DS2411 (3)](DS2411)** **[DS1990A (3)](DS1990A)**
+:   One of the *init* functions must be called before accessing the
+    1-wire bus. *OW_finish* is optional.
 
-### Memory
- **[DS1982 (3)](DS1982)** **[DS1985 (3)](DS1985)** **[DS1986 (3)](DS1986)** **[DS1991 (3)](DS1991)** **[DS1992 (3)](DS1992)** **[DS1993 (3)](DS1993)** **[DS1995 (3)](DS1995)** **[DS1996 (3)](DS1996)** **[DS2430A (3)](DS2430A)** **[DS2431 (3)](DS2431)** **[DS2433 (3)](DS2433)** **[DS2502 (3)](DS2502)** **[DS2506 (3)](DS2506)** **[DS28E04 (3)](DS28E04)** **[DS28EC20 (3)](DS28EC20)**
+OW_set_error_level
+------------------
 
-### Switches
- **[DS2405 (3)](DS2405)** **[DS2406 (3)](DS2406)** **[DS2408 (3)](DS2408)** **[DS2409 (3)](DS2409)** **[DS2413 (3)](DS2413)** **[DS28EA00 (3)](DS28EA00)**
+*OW_set_error_level* sets the debug output to a certain level. 0 is
+default, and higher value gives more output.\
+(0=default, 1=err_connect, 2=err_call, 3=err_data, 4=err_detail,
+5=err_debug, 6=err_beyond)
 
-### Temperature
- **[DS1822 (3)](DS1822)** **[DS1825 (3)](DS1825)** **[DS1820 (3)](DS1820)** **[DS18B20 (3)](DS18B20)** **[DS18S20 (3)](DS18S20)** **[DS1920 (3)](DS1920)** **[DS1921 (3)](DS1921)** **[DS1821 (3)](DS1821)** **[DS28EA00 (3)](DS28EA00)** **[DS28E04 (3)](DS28E04)**
+*Arguments*
 
-### Humidity
- **[DS1922 (3)](DS1922)**
+:   *params* is the level. Should be an integer.
 
-### Voltage
- **[DS2450 (3)](DS2450)**
+*Returns*
 
-### Resistance
- **[DS2890 (3)](DS2890)**
+:   None
 
-### Multifunction (current, voltage, temperature)
- **[DS2436 (3)](DS2436)** **[DS2437 (3)](DS2437)** **[DS2438 (3)](DS2438)** **[DS2751 (3)](DS2751)** **[DS2755 (3)](DS2755)** **[DS2756 (3)](DS2756)** **[DS2760 (3)](DS2760)** **[DS2770 (3)](DS2770)** **[DS2780 (3)](DS2780)** **[DS2781 (3)](DS2781)** **[DS2788 (3)](DS2788)** **[DS2784 (3)](DS2784)**
+*Sequence*
 
-### Counter
- **[DS2423 (3)](DS2423)**
+:   One of the *init* functions must be called before setting the level,
+    since *init* defaults to level 0.
 
-### LCD Screen
- **[LCD (3)](LCD)** **[DS2408 (3)](DS2408)**
+OW_set_error_print
+------------------
 
-### Crypto
- **[DS1977 (3)](DS1977)**
+*OW_set_error_print* sets where the debug output should be directed.
+0=mixed output, 1=syslog, 2=console.
 
-### Pressure
- **[DS2406 (3)](DS2406)** **[-- TAI8570](--)**
+*Arguments*
 
-## AVAILABILITY
- http://www.owfs.org
+:   *params* is the level. Should be an integer between 0 and 2.
 
-## AUTHOR
- Paul Alfille (paul.alfille@gmail.com) 
+*Returns*
+
+:   None
+
+*Sequence*
+
+:   One of the *init* functions must be called before setting the level,
+    since *init* defaults to 0 (mixed output).
+
+OW_finish
+---------
+
+*OW_finish* cleans up the *OWFS* 1-wire routines, releases devices and
+memory.
+
+*Arguments*
+
+:   None.
+
+*Returns*
+
+:   None
+
+*Sequence*
+
+:   *OW_finish* is optional since cleanup is automatic on program exit.
+
+DESCRIPTION
+===========
+
+1-Wire
+------
+
+*1-wire* is a wiring protocol and series of devices designed and
+manufactured by Dallas Semiconductor, Inc. The bus is a low-power
+low-speed low-connector scheme where the data line can also provide
+power.
+
+Each device is uniquely and unalterably numbered during manufacture.
+There are a wide variety of devices, including memory, sensors
+(humidity, temperature, voltage, contact, current), switches, timers and
+data loggers. More complex devices (like thermocouple sensors) can be
+built with these basic devices. There are also 1-wire devices that have
+encryption included.
+
+The 1-wire scheme uses a single *bus master* and multiple *slaves* on
+the same wire. The bus master initiates all communication. The slaves
+can be individually discovered and addressed using their unique ID.
+
+Bus masters come in a variety of configurations including serial,
+parallel, i2c, network or USB adapters.
+
+OWFS design
+-----------
+
+*OWFS* is a suite of programs that designed to make the 1-wire bus and
+its devices easily accessible. The underlying principle is to create a
+virtual filesystem, with the unique ID being the directory, and the
+individual properties of the device are represented as simple files that
+can be read and written.
+
+Details of the individual slave or master design are hidden behind a
+consistent interface. The goal is to provide an easy set of tools for a
+software designer to create monitoring or control applications. There
+are some performance enhancements in the implementation, including data
+caching, parallel access to bus masters, and aggregation of device
+communication. Still the fundamental goal has been ease of use,
+flexibility and correctness rather than speed.
+
+libowcapi
+---------
+
+**libowcapi (1)** is an encapsulation of the full **libow** library for
+C programs.
+
+**libowcapi (1)** allows a C program to use *OWFS* principles
+(consistent naming scheme, multiple adapters, devices, and
+compatibility) directly from a C program. There are analogous modules
+for other programming languages:
+
+*C*
+
+:   libowcapi
+
+*perl*
+
+:   owperl
+
+*php*
+
+:   owphp
+
+*python*
+
+:   owpython
+
+*tcl*
+
+:   owtcl
+
+EXAMPLE
+=======
+
+/\* Simple directory listing \-- no error checking \*/\
+\#include \<owcapi.h\>\
+unsigned char \* buf;\
+size_t s ;\
+OW_init(\"/dev/ttyS0\");\
+OW_set_error_print(\"2\");\
+OW_set_error_level(\"6\");\
+OW_get(\"/\",&buf,&s) ;\
+printf(\"Directory %s,buf);\
+free(buf);\
+OW_finish() ;
+
+SEE ALSO
+========
+
+Programs
+--------
+
+**owfs (1) owhttpd (1) owftpd (1) owserver (1)** **owdir (1) owread (1)
+owwrite (1) owpresent (1)** **owtap (1)**
+
+Configuration and testing
+-------------------------
+
+**owfs (5) owfs.aliasfile (5) owtap (1) owmon (1)**
+
+Language bindings
+-----------------
+
+**owtcl (3) owperl (3) owcapi (3)**
+
+Clocks
+------
+
+**DS1427 (3) DS1904(3) DS1994 (3) DS2404 (3) DS2404S (3) DS2415 (3)
+DS2417 (3)**
+
+ID
+--
+
+**DS2401 (3) DS2411 (3) DS1990A (3)**
+
+Memory
+------
+
+**DS1982 (3) DS1985 (3) DS1986 (3) DS1991 (3) DS1992 (3) DS1993 (3)
+DS1995 (3) DS1996 (3) DS2430A (3) DS2431 (3) DS2433 (3) DS2502 (3)
+DS2506 (3) DS28E04 (3) DS28EC20 (3)**
+
+Switches
+--------
+
+**DS2405 (3) DS2406 (3) DS2408 (3) DS2409 (3) DS2413 (3) DS28EA00 (3)**
+
+Temperature
+-----------
+
+**DS1822 (3) DS1825 (3) DS1820 (3) DS18B20 (3) DS18S20 (3) DS1920 (3)
+DS1921 (3) DS1821 (3) DS28EA00 (3) DS28E04 (3)**
+
+Humidity
+--------
+
+**DS1922 (3)**
+
+Voltage
+-------
+
+**DS2450 (3)**
+
+Resistance
+----------
+
+**DS2890 (3)**
+
+Multifunction (current, voltage, temperature)
+---------------------------------------------
+
+**DS2436 (3) DS2437 (3) DS2438 (3) DS2751 (3) DS2755 (3) DS2756 (3)
+DS2760 (3) DS2770 (3) DS2780 (3) DS2781 (3) DS2788 (3) DS2784 (3)**
+
+Counter
+-------
+
+**DS2423 (3)**
+
+LCD Screen
+----------
+
+**LCD (3) DS2408 (3)**
+
+Crypto
+------
+
+**DS1977 (3)**
+
+Pressure
+--------
+
+**DS2406 (3) \-- TAI8570**
+
+AVAILABILITY
+============
+
+http://www.owfs.org
+
+AUTHOR
+======
+
+Paul Alfille (paul.alfille\@gmail.com)

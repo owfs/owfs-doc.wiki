@@ -1,434 +1,845 @@
- **owhttpd** - Tiny webserver for 1-wire control
+NAME
+====
 
-## SYNOPSIS
- **owhttpd** [ _\-c_ config ] _\-d_ serialport | _\-u_ | _\-s_ [host:]port _\-p_ tcp-port
+**owhttpd** - Tiny webserver for 1-wire control
 
-## "DESCRIPTION"
+SYNOPSIS
+========
 
+**owhttpd** \[ *-c* config \] *-d* serialport \| *-u* \| *-s*
+\[host:\]port *-p* tcp-port
 
-### 1-Wire
- _1-wire _ is a wiring protocol and series of devices designed and manufactured by Dallas Semiconductor, Inc. The bus is a low-power low-speed low-connector scheme where the data line can also provide power.
+DESCRIPTION
+===========
 
- Each device is uniquely and unalterably numbered during manufacture. There are a wide variety of devices, including memory, sensors (humidity, temperature, voltage, contact, current), switches, timers and data loggers. More complex devices (like thermocouple sensors) can be built with these basic devices. There are also 1-wire devices that have encryption included.
+1-Wire
+------
 
- The 1-wire scheme uses a single  _bus master_ and multiple _slaves_ on the same wire. The bus master initiates all communication. The slaves can be  individually discovered and addressed using their unique ID.
+*1-wire* is a wiring protocol and series of devices designed and
+manufactured by Dallas Semiconductor, Inc. The bus is a low-power
+low-speed low-connector scheme where the data line can also provide
+power.
 
- Bus masters come in a variety of configurations including serial, parallel, i2c, network or USB adapters.
+Each device is uniquely and unalterably numbered during manufacture.
+There are a wide variety of devices, including memory, sensors
+(humidity, temperature, voltage, contact, current), switches, timers and
+data loggers. More complex devices (like thermocouple sensors) can be
+built with these basic devices. There are also 1-wire devices that have
+encryption included.
 
-### OWFS design
- _OWFS_ is a suite of programs that designed to make the 1-wire bus and its devices easily accessible. The underlying principle is to create a virtual filesystem, with the unique ID being the directory, and the individual properties of the device are represented as simple files that can be read and written. .PP  Details of the individual slave or master design are hidden behind a consistent interface. The goal is to  provide an easy set of tools for a software designer to create monitoring or control applications. There  are some performance enhancements in the implementation, including data caching, parallel access to bus  masters, and aggregation of device communication. Still the fundamental goal has been ease of use, flexibility and correctness rather than speed.
+The 1-wire scheme uses a single *bus master* and multiple *slaves* on
+the same wire. The bus master initiates all communication. The slaves
+can be individually discovered and addressed using their unique ID.
 
-### owhttpd
- **owhttpd (1)** is a small webserver that shows the Dallas/Maxim 1-Wire bus attached to a serial port. The main view shows the devices found, You can then navigate to individual devices, and view/alter their properties.
+Bus masters come in a variety of configurations including serial,
+parallel, i2c, network or USB adapters.
 
- **owhttpd (1)** uses the same naming convention as **owfs (1)** , where the URL corresponds to the filename.
+OWFS design
+-----------
 
- The web server is a modified version of chttpd by Greg Olszewski. It serves no files from the disk, only virtual files from the 1-wire bus. Security should therefore be good. Only the 1-wire bus is at risk.
+*OWFS* is a suite of programs that designed to make the 1-wire bus and
+its devices easily accessible. The underlying principle is to create a
+virtual filesystem, with the unique ID being the directory, and the
+individual properties of the device are represented as simple files that
+can be read and written.
 
-## SPECIFIC OPTIONS
+Details of the individual slave or master design are hidden behind a
+consistent interface. The goal is to provide an easy set of tools for a
+software designer to create monitoring or control applications. There
+are some performance enhancements in the implementation, including data
+caching, parallel access to bus masters, and aggregation of device
+communication. Still the fundamental goal has been ease of use,
+flexibility and correctness rather than speed.
 
+owhttpd
+-------
 
-### \-p portnum
- Sets the tcp port the web server runs on. Access with the URL http://servernameoripaddress:portnum
+**owhttpd (1)** is a small webserver that shows the Dallas/Maxim 1-Wire
+bus attached to a serial port. The main view shows the devices found,
+You can then navigate to individual devices, and view/alter their
+properties.
 
- If no port is specified, an ephemeral port is selected by the operating system. Use _zeroconf (Bonjour)_ to discover the assigned port.
+**owhttpd (1)** uses the same naming convention as **owfs (1)** , where
+the URL corresponds to the filename.
 
-## "Device Options (1-wire Bus Master)"
- These options specify the device (bus master) connecting the computer to the 1-wire bus. The 1-wire slaves are connected to the 1-wire bus, and the bus master connects to a port on the computer and controls the 1-wire bus. The bus master is either an actual physical device, the kernel w1 module, or an  **owserver (1). **
+The web server is a modified version of chttpd by Greg Olszewski. It
+serves no files from the disk, only virtual files from the 1-wire bus.
+Security should therefore be good. Only the 1-wire bus is at risk.
 
- At least one device option is required. There is no default. More than one device can be listed, and all will be used. (A logical union unless you explore the \fI/bus.n/\fR directories.)
+SPECIFIC OPTIONS
+================
 
- Linux and BSD enforce a security policy restricting access to hardware ports. You must have sufficient rights to access the given port or access will silently fail.
+-p portnum
+----------
 
-## "* Serial devices"
- _port _ specifies a serial port, e.g.  _/dev/ttyS0_ or an USB port accessed as serial port, e.g. \fI/dev/ttyUSB0\fR
+Sets the tcp port the web server runs on. Access with the URL
+http://servernameoripaddress:portnum
 
- If OWFS was built with \fBlibftdi\fR support, you may be able to use the _ftdi:_ prefix in any of the options as \fIport\fR to address a FTDI-based USB device.  
- For details, see the FTDI ADDRESSING section.
+If no port is specified, an ephemeral port is selected by the operating
+system. Use *zeroconf (Bonjour)* to discover the assigned port.
 
- \fI-d port\fI \fR|\fR \fI--device=port\fI \fB(DS2480B)\fB DS2480B-based bus master (like the \fBDS9097U\fR or an adapter of the \fBLINK\fR family in emulation mode). If the adapter doesn't respond, a passive type (DS9907E or diode/resistor) circuit will be assumed.
+Device Options (1-wire Bus Master)
+==================================
 
- _--serial_flextime | --serial_regulartime \fB(DS2480B)\fB_  
- Changes details of bus timing (see DS2480B datasheet). Some devices, like the _Swart LCD_ cannot work with _flextime._
+These options specify the device (bus master) connecting the computer to
+the 1-wire bus. The 1-wire slaves are connected to the 1-wire bus, and
+the bus master connects to a port on the computer and controls the
+1-wire bus. The bus master is either an actual physical device, the
+kernel w1 module, or an **owserver (1).**
 
- \fI--baud=\fI\fR1200|9600|19200|38400|57600|115200\fR \fB(DS2480B,LINK,HA5)\fB Sets the initial serial port communication speed for all bus masters. Not all serial devices support all speeds. You can change the individual bus master speed for a device of the **LINK** family and **DS2880B** in the interface/settings directory. The **HA5** speed is set in hardware, so the command line baud rate should match that rate.  
- Usually the default settings (9600 for a device of the **LINK** family and **DS2480B** ) and 115200 for the **HA5** are sane and shouldn't be changed.
+At least one device option is required. There is no default. More than
+one device can be listed, and all will be used. (A logical union unless
+you explore the */bus.n/* directories.)
 
- \fI--straight_polarity\fI  \fR|\fR \fI--reverse_polarity\fI \fB(DS2480B)\fB Reverse polarity of the DS2480B output transistors? Not needed for the DS9097U, but required for some other designs.
+Linux and BSD enforce a security policy restricting access to hardware
+ports. You must have sufficient rights to access the given port or
+access will silently fail.
 
- \fI--link=port\fI \fB(LINK)\fB **iButtonLink** _LINK_ adapter (all versions) in non-emulation mode. Uses an ascii protocol over serial.  
- This supports the simplified \fIftdi:\fB<serial number>\fR addressing scheme.
+\* Serial devices
+=================
 
- \fI--ha7e=port\fI \fB(HA7E)\fB **Embedded Data Systems** _HA7E_ adapter ( and _HA7S_ ) in native ascii mode.
+*port* specifies a serial port, e.g. */dev/ttyS0* or an USB port
+accessed as serial port, e.g. */dev/ttyUSB0*
 
- \fI\-\-ha5=port | \-\-ha5=port:a | \-\-ha5=port:acg\fI \fB(HA5)\fB **Embedded Data Systems** _HA5_ mutidrop adapter in native ascii mode. Up to 26 adapters can share the same port, each with an assigned letter. If no letter specified, the program will scan for the first response (which may be slow).
+If OWFS was built with **libftdi** support, you may be able to use the
+*ftdi:* prefix in any of the options as *port* to address a FTDI-based
+USB device.\
+For details, see the FTDI ADDRESSING section.
 
- _--checksum | --no_checksum \fB(HA5)\fB_  
- Turn on (default) or off the checksum feature of the HA5 communication. 
+*-d port *\| *\--device=port ***(DS2480B)**
 
- \fI--passive=port\fR | \fI--ha2=port\fR | \fI--ha3=port\fR | \fI--ha4b=port \fB(Passive)\fB Passive 1-wire adapters. Powered off the serial port and using passive electrical components (resitors and diodes).
+:   DS2480B-based bus master (like the **DS9097U** or an adapter of the
+    **LINK** family in emulation mode). If the adapter doesn\'t respond,
+    a passive type (DS9907E or diode/resistor) circuit will be assumed.
 
- _--8bit | --6bit \fB(Passive)\fB_  
- Synthesize the 1-wire waveforme using a 6-bit (default) serial word, or 8-bit word. Not all UART devices support 6 bit operation.
+*\--serial_flextime \| \--serial_regulartime **(DS2480B)***
 
- \fI--timeout_serial=5\fI Timeout (in seconds) for all serial communications. 5 second default. Can be altered dynamically under  _/settings/timeout/serial_
+:   \
+    Changes details of bus timing (see DS2480B datasheet). Some devices,
+    like the *Swart LCD* cannot work with *flextime.*
 
-## "* USB devices"
- The only supported true USB bus masters are based on the DS2490 chip. The most common is the DS9490R which has an included 1-wire ID slave with family code 81.
+*\--baud=*1200\|9600\|19200\|38400\|57600\|115200 **(DS2480B,LINK,HA5)**
 
- There are also bus masters based on the serial chip with a USB to serial conversion built in. These are supported by the serial bus master protocol. 
+:   Sets the initial serial port communication speed for all bus
+    masters. Not all serial devices support all speeds. You can change
+    the individual bus master speed for a device of the **LINK** family
+    and **DS2880B** in the interface/settings directory. The **HA5**
+    speed is set in hardware, so the command line baud rate should match
+    that rate.\
+    Usually the default settings (9600 for a device of the **LINK**
+    family and **DS2480B** ) and 115200 for the **HA5** are sane and
+    shouldn\'t be changed.
 
- _\-u  \fR|\ \fI\-\-usb_ DS2490 based bus master (like the DS9490R).
+*\--straight_polarity *\| *\--reverse_polarity ***(DS2480B)**
 
- _\-u2  \fR|\ \fI\-\-usb=2_ Use the second USB bus master. (The order isn't predicatble, however, since the operating system does not consistently order USB devices).
+:   Reverse polarity of the DS2480B output transistors? Not needed for
+    the DS9097U, but required for some other designs.
 
- _\-uall  \fR|\ \fI\-\-usb=ALL_ Use all the USB devices.
+*\--link=port ***(LINK)**
 
- _\-\-usb_flextime | \-\-usb_regulartime_ Changes the details of 1-wire waveform timing for certain network configurations.
+:   **iButtonLink** *LINK* adapter (all versions) in non-emulation mode.
+    Uses an ascii protocol over serial.\
+    This supports the simplified *ftdi:***\<serial number\>** addressing
+    scheme.
 
- _\-\-altusb_ Willy Robion's alternative USB timing. 
+*\--ha7e=port ***(HA7E)**
 
- _\-\-timeout_usb=5_ Timeout for USB communications. This has a 5 second default and can be changed dynamically under _/settings/timeout/usb_
+:   **Embedded Data Systems** *HA7E* adapter ( and *HA7S* ) in native
+    ascii mode.
 
-## "* I2C devices"
- I2C is  2 wire protocol used for chip-to-chip communication. The bus masters: _DS2482-100, DS2482-101_ and _DS2482-800_ can specify (via pin voltages) a subset of addresses on the i2c bus. Those choices are
+*\--ha5=port \| \--ha5=port:a \| \--ha5=port:acg ***(HA5)**
 
- _i2c_address_
+:   **Embedded Data Systems** *HA5* mutidrop adapter in native ascii
+    mode. Up to 26 adapters can share the same port, each with an
+    assigned letter. If no letter specified, the program will scan for
+    the first response (which may be slow).
 
- 0,1,2,3 0x18,0x19,0x1A,0x1B
+*\--checksum \| \--no_checksum **(HA5)***
 
- 4,5,6,7 0x1C,0x1D,0x1E,0x1F (DS2482-800 only)
+:   \
+    Turn on (default) or off the checksum feature of the HA5
+    communication.
 
- _port_ for i2c masters have the form  _/dev/i2c-0, /dev/i2c-1, ..._
+*\--passive=port* \| *\--ha2=port* \| *\--ha3=port* \| *\--ha4b=port ***(Passive)**
 
- \fI\-d port\fR | \fI\-\-device=port This simple form only permits a specific  _port _ and the first available _i2c_address_
+:   Passive 1-wire adapters. Powered off the serial port and using
+    passive electrical components (resitors and diodes).
 
- \fI\-\-i2c=port\fR | \fI\-\-i2c=port:i2c_address\fR | \fI\-\-i2c=port:ALL Specific i2c _port_ and the _i2c_address_ is either the first, specific, or all or them. The  _i2c_address_ is 0,1,2,...
+*\--8bit \| \--6bit **(Passive)***
 
- \fI\-\-i2c\fR | \fI\-\-i2c=:\fR | \fI\-\-i2c=ALL:ALL Search the available i2c buses for either the first, the first, or every i2c adapter.
+:   \
+    Synthesize the 1-wire waveforme using a 6-bit (default) serial word,
+    or 8-bit word. Not all UART devices support 6 bit operation.
 
- The _DS2482-800_ masters 8 1-wire buses and so will generate 8 _/bus.n_ entries.
+*\--timeout_serial=5*
 
-## "* Network devices"
- These bus masters communicate via the tcp/ip network protocol and so can be located anywhere on the network. The _network_address_ is of the form tcp_address:port
+:   Timeout (in seconds) for all serial communications. 5 second
+    default. Can be altered dynamically under */settings/timeout/serial*
 
- E.g. 192.168.0.1:3000 or localhost:3000
+\* USB devices
+==============
 
- _\-\-link=network_address_ LinkHubE network LINK adapter by  **iButtonLink**
+The only supported true USB bus masters are based on the DS2490 chip.
+The most common is the DS9490R which has an included 1-wire ID slave
+with family code 81.
 
- _\-\-ha7net=network_address | \-\-ha7net_ HA7Net network 1-wire adapter with specified tcp address or discovered by udp multicast. By **Embedded Data Systems**  
- _\-\-timeout_ha7=60_ specific timeout for HA7Net communications (60 second default).
+There are also bus masters based on the serial chip with a USB to serial
+conversion built in. These are supported by the serial bus master
+protocol.
 
- _\-\-etherweather=network_address_ Etherweather adapter
+*-u \| *\--usb**
 
- \fI\-s network_address\fR | \fI\-\-server=network_address Location of an **owserver (1)** program that talks to the 1-wire bus. The default port is 4304.
+:   DS2490 based bus master (like the DS9490R).
 
- _\-\-timeout_network=5_ Timeout for network bus master communications. This has a 1 second default and can be changed dynamically under _/settings/timeout/network_
+*-u2 \| *\--usb=2**
 
-## "* Simulated devices"
- Used for testing and development. No actual hardware is needed. Useful for separating the hardware development from the rest of the software design.
+:   Use the second USB bus master. (The order isn\'t predicatble,
+    however, since the operating system does not consistently order USB
+    devices).
 
- _devices_ is a list of comma-separated 1-wire devices in the following formats. Note that a valid CRC8 code is created automatically.
+*-uall \| *\--usb=ALL**
 
- 10,05,21 Hexadecimal _family codes_ (the DS18S20, DS2405 and DS1921 in this example).
+:   Use all the USB devices.
 
- 10.12AB23431211 A more complete hexadecimal unique address. Useful when an actual hardware device should be simulated.
+*\--usb_flextime \| \--usb_regulartime*
 
- DS2408,DS2489 The 1-wire device name. (Full ID cannot be speciifed in this format).
+:   Changes the details of 1-wire waveform timing for certain network
+    configurations.
 
- _\-\-fake=devices_ Random address and random values for each read. The device ID is also random (unless specified).
+*\--altusb*
 
- _\-\-temperature_low=12 \-\-temperature_high=44_ Specify the temperature limits for the _fake_ adapter simulation. These should be in the same temperature scale that is specified in the command line. It is possible to change the limits dynamically for each adapter under _/bus.x/interface/settings/simulated/[temperature_low|temperature_high]_
+:   Willy Robion\'s alternative USB timing.
 
- _\-\-tester=devices_ Predictable address and predictable values for each read. (See the website for the algorhythm).
+*\--timeout_usb=5*
 
-## "* w1 kernel module"
- This a linux-specific option for using the operating system's access to bus masters. Root access is required and the implementation was still in progress as of owfs v2.7p12 and linux 2.6.30.
+:   Timeout for USB communications. This has a 5 second default and can
+    be changed dynamically under */settings/timeout/usb*
 
- Bus masters are recognized and added dynamically. Details of the physical bus master are not accessible, bu they include USB, i2c and a number of GPIO designs on embedded boards.
+\* I2C devices
+==============
 
- Access is restrict to superuser due to the netlink broadcast protocol employed by w1. Multitasking must be configured (threads) on the compilation.
+I2C is 2 wire protocol used for chip-to-chip communication. The bus
+masters: *DS2482-100, DS2482-101* and *DS2482-800* can specify (via pin
+voltages) a subset of addresses on the i2c bus. Those choices are
 
- _\-\-w1_ Use the linux kernel w1 virtual bus master.
+*i2c_address*
 
- _\-\-timeout_w1=10_ Timeout for w1 netlink communications. This has a 10 second default and can be changed dynamically under _/settings/timeout/w1_
+0,1,2,3
 
-## "FTDI ADDRESSING"
- FTDI is a brand of USB-to-serial chips which are very common. If your serial device is connected via a USB serial dongle based on a FTDI chip, or if your  adapter uses a built-in FTDI USB chip (for example, the LinkUSB), you can use this FTDI addressing.
+:   0x18,0x19,0x1A,0x1B
 
- The main benefit with this mode of access is that we can decrease the communication delay, yielding twice as fast 1-Wire communication in many cases.
+4,5,6,7
 
- The following values for \fIport\fR can be used to identify a specific FTDI port in several of the serial devices options.  
- Note that this requires that OWFS is built with libftdi support, which might not be the case in standard repositories.
+:   0x1C,0x1D,0x1E,0x1F (DS2482-800 only)
 
- \fIftdi:d:\fB<device-node>\fB path of bus and device-node (e.g. "003/001") within usb device tree (usually at /proc/bus/usb/ or /dev/bus/usb/)
+*port* for i2c masters have the form */dev/i2c-0, /dev/i2c-1, \...*
 
- \fIftdi:i:\fI\fB<vendor>:<product>\fB first device with given vendor and product id, ids can be decimal, octal (preceded by "0") or hex (preceded by "0x")
+*-d port* \| *\--device=port*
 
- \fIftdi:i:\fI\fB<vendor>:<product>:<index>\fB as above with index being the number of the device (starting with 0) if there are more than one
+:   This simple form only permits a specific *port* and the first
+    available *i2c_address*
 
- \fIftdi:s:\fI\fB<vendor>:<product>:<serial number>\fB the device with given vendor id, product id and serial number string
+*\--i2c=port* \| *\--i2c=port:i2c_address* \| *\--i2c=port:ALL*
 
- The above formats are parsed fully by libftdi (minus the \fIftdi:\fR prefix).
+:   Specific i2c *port* and the *i2c_address* is either the first,
+    specific, or all or them. The *i2c_address* is 0,1,2,\...
 
-### Simplified device \fBserial-only\fB support
- An additional format is supported, for certain bus types. This only specifies the USB serial number.
+*\--i2c* \| *\--i2c=:* \| *\--i2c=ALL:ALL*
 
- \fIftdi:\fI\fB<serial number>\fB Identifies a FTDI device by serial number only. Currently, this is only valid for the VID/PID found on the LinkUSB (i.e. --link). Note that those VID/PID's are the default for any FT232R device, and in no way exclusive to LinkUSB.
+:   Search the available i2c buses for either the first, the first, or
+    every i2c adapter.
 
-### Permsissions
- In order to run \fBowserver (1)\fR without root privileges - as you should, you must have sufficient permissions to the raw USB node your adapter is connected to e.g. "003/001" (usually at /proc/bus/usb/ or /dev/bus/usb/).
+The *DS2482-800* masters 8 1-wire buses and so will generate 8 */bus.n*
+entries.
 
- An easy way to achieve this would be using \fBchown (1)\fR:
+\* Network devices
+==================
 
- \fBsudo chown :<your user> /dev/bus/usb/003/001 changes the group of the raw USB node "003/001" from default "root" to "<your user>"
+These bus masters communicate via the tcp/ip network protocol and so can
+be located anywhere on the network. The *network_address* is of the form
+tcp_address:port
 
- You can also write a \fBudev (1)\fR rule for your adapter:
+E.g. 192.168.0.1:3000 or localhost:3000
 
- \fBSUBSYSTEM=="usb", DRIVER=="usb", ATTR{idVendor}=="0403", ATTR{idProduct}=="6001", ATTR{serial}=="AK0048A0", GROUP="owsrv"\fR saved as a file e.g. "10-FTDI-LinkUSB.rules" in "/etc/udev/rules.d/", this rule will automate the process of changing the group to "owsrv" of the raw USB node the LinkUSB adapter with S/N:AK0048A0 is connected to.
+*\--link=network_address*
 
-### Serial USB node
- Communication in FTDI mode accesses the RAW USB node and NOT the serial USB node your OS might have created automatically e.g. /dev/ttyUSB0.  
- As a side effect, if existing, the serial USB node e.g. /dev/ttyUSB0 is removed on successful starting of \fBowserver (1)\fR. After it's termination un- and re-plugging the adapter, or un- and reloading of the module ftdi_sio will recreate the serial USB node.
+:   LinkHubE network LINK adapter by **iButtonLink**
 
-### Finding FTDI related information on your USB adapter
- \fBowusbprobe\fR is THE tool to find the information needed for direct FTDI addressing  
- However this tool might not yet be packaged in your version. Alternatively you can also use lsusb to find the usb node your adapter is connected to, and then use lsusb again on this very node:
+*\--ha7net=network_address \| \--ha7net*
 
- \fBsudo lsusb -D /path/to/your/raw/USB/device/node  |egrep "idVendor|idProduct|iSerial" sudo is necessary to get the value of iSerial field, if the permissions are still unchanged
+:   HA7Net network 1-wire adapter with specified tcp address or
+    discovered by udp multicast. By **Embedded Data Systems**\
+    *\--timeout_ha7=60* specific timeout for HA7Net communications (60
+    second default).
 
-### Examples FTDI addressing
+*\--etherweather=network_address*
 
+:   Etherweather adapter
 
- \fBowserver -d ftdi:s:0x0403:0x6001:A800bXHr\fR starts owserver with a LinkUSB (VID:0x0403,PID:0x6001,S/N:A800bXHr) as bus master in DS2480B-based emulation mode with direct FTDI access
+*-s network_address* \| *\--server=network_address*
 
- \fBowserver --link=ftdi:A800bXHr\fR starts owserver with a LinkUSB (S/N:A800bXHr) as bus master identified by serial number only in native mode with direct FTDI access
+:   Location of an **owserver (1)** program that talks to the 1-wire
+    bus. The default port is 4304.
 
-## TEMPERATURE SCALE OPTIONS
+*\--timeout_network=5*
 
+:   Timeout for network bus master communications. This has a 1 second
+    default and can be changed dynamically under
+    */settings/timeout/network*
 
-### \-C \-\-Celsius 
+\* Simulated devices
+====================
 
+Used for testing and development. No actual hardware is needed. Useful
+for separating the hardware development from the rest of the software
+design.
 
-### \-F \-\-Fahrenheit 
+*devices*
 
+:   is a list of comma-separated 1-wire devices in the following
+    formats. Note that a valid CRC8 code is created automatically.
 
-### \-K \-\-Kelvin 
+10,05,21
 
+:   Hexadecimal *family codes* (the DS18S20, DS2405 and DS1921 in this
+    example).
 
-### \-R \-\-Rankine
- Temperature scale used for data output. Celsius is the default.
+10.12AB23431211
 
- Can also be changed within the program at _/settings/units/temperature_scale_
+:   A more complete hexadecimal unique address. Useful when an actual
+    hardware device should be simulated.
 
-## PRESSURE SCALE OPTIONS
+DS2408,DS2489
 
+:   The 1-wire device name. (Full ID cannot be speciifed in this
+    format).
 
-### \-\-mbar (default) 
+*\--fake=devices*
 
+:   Random address and random values for each read. The device ID is
+    also random (unless specified).
 
-### \-\-atm
+*\--temperature_low=12 \--temperature_high=44*
 
+:   Specify the temperature limits for the *fake* adapter simulation.
+    These should be in the same temperature scale that is specified in
+    the command line. It is possible to change the limits dynamically
+    for each adapter under
+    */bus.x/interface/settings/simulated/\[temperature_low\|temperature_high\]*
 
-### \-\-mmHg 
+*\--tester=devices*
 
+:   Predictable address and predictable values for each read. (See the
+    website for the algorhythm).
 
-### \-\-inHg
+\* w1 kernel module
+===================
 
+This a linux-specific option for using the operating system\'s access to
+bus masters. Root access is required and the implementation was still in
+progress as of owfs v2.7p12 and linux 2.6.30.
 
-### \-\-psi 
+Bus masters are recognized and added dynamically. Details of the
+physical bus master are not accessible, bu they include USB, i2c and a
+number of GPIO designs on embedded boards.
 
+Access is restrict to superuser due to the netlink broadcast protocol
+employed by w1. Multitasking must be configured (threads) on the
+compilation.
 
-### \-\-Pa
- Pressure scale used for data output. Millibar is the default.
+*\--w1*
 
- Can also be changed within the program at _/settings/units/pressure_scale_ 
+:   Use the linux kernel w1 virtual bus master.
 
-## FORMAT OPTIONS
- Choose the representation of the 1-wire unique identifiers. OWFS uses these identifiers as unique directory names.
+*\--timeout_w1=10*
 
- Although several display formats are selectable, all must be in  _family-id-crc8_ form, unlike some other programs and the labelling on iButtons, which are _crc8-id-family_ form.
+:   Timeout for w1 netlink communications. This has a 10 second default
+    and can be changed dynamically under */settings/timeout/w1*
 
-### \-f \-\-format="f[.]i[[.]c]"
- Display format for the 1-wire devices. Each device has a 8byte address, consisting of:
+FTDI ADDRESSING
+===============
 
- _f_ family code, 1 byte
+FTDI is a brand of USB-to-serial chips which are very common. If your
+serial device is connected via a USB serial dongle based on a FTDI chip,
+or if your adapter uses a built-in FTDI USB chip (for example, the
+LinkUSB), you can use this FTDI addressing.
 
- _i_ ID number, 6 bytes
+The main benefit with this mode of access is that we can decrease the
+communication delay, yielding twice as fast 1-Wire communication in many
+cases.
 
- _c_ CRC checksum, 1 byte
+The following values for *port* can be used to identify a specific FTDI
+port in several of the serial devices options.\
+Note that this requires that OWFS is built with libftdi support, which
+might not be the case in standard repositories.
 
- Possible formats are _f.i_ (default, 01.A1B2C3D4E5F6), _fi fic f.ic f.i.c_ and _fi.c_
+*ftdi:d:***\<device-node\>**
 
- All formats are accepted as input, but the output will be in the specified format.
+:   path of bus and device-node (e.g. \"003/001\") within usb device
+    tree (usually at /proc/bus/usb/ or /dev/bus/usb/)
 
- The address elements can be retrieved from a device entry in owfs by the  _family, id and crc8_ properties, and as a whole with _address._ The reversed id and address can be retrieved as _r_id_ and  _r_address._
+*ftdi:i:***\<vendor\>:\<product\>**
 
-## JOB CONTROL OPTIONS
+:   first device with given vendor and product id, ids can be decimal,
+    octal (preceded by \"0\") or hex (preceded by \"0x\")
 
+*ftdi:i:***\<vendor\>:\<product\>:\<index\>**
 
-### \-r \-\-readonly
+:   as above with index being the number of the device (starting with 0)
+    if there are more than one
 
+*ftdi:s:***\<vendor\>:\<product\>:\<serial number\>**
 
-### \-w \-\-write
- Do we allow writing to the 1-wire bus (writing memory, setting switches, limits, PIOs)? The _write_ option is available for symmetry, it's the default.
+:   the device with given vendor id, product id and serial number string
 
-### \-P \-\-pid-file "filename"
- Places the PID -- process ID of owfs into the specified filename. Useful for startup scripts control.
+The above formats are parsed fully by libftdi (minus the *ftdi:*
+prefix).
 
-### \-\-background | \-\-foreground
- Whether the program releases the console and runs in the _background_ after evaluating command line options. _background_ is the default.
+Simplified device **serial-only** support
+-----------------------------------------
 
-### \-\-error_print=0|1|2|3
+An additional format is supported, for certain bus types. This only
+specifies the USB serial number.
 
+*ftdi:***\<serial number\>**
 
- _=0_ default mixed destination: stderr foreground / syslog background
+:   Identifies a FTDI device by serial number only. Currently, this is
+    only valid for the VID/PID found on the LinkUSB (i.e. \--link). Note
+    that those VID/PID\'s are the default for any FT232R device, and in
+    no way exclusive to LinkUSB.
 
- _=1_ syslog only
+Permsissions
+------------
 
- _=2_ stderr only
+In order to run **owserver (1)** without root privileges - as you
+should, you must have sufficient permissions to the raw USB node your
+adapter is connected to e.g. \"003/001\" (usually at /proc/bus/usb/ or
+/dev/bus/usb/).
 
- _=3_ /dev/null (quiet mode).
+An easy way to achieve this would be using **chown (1)**:
 
-### \-\-error_level=0..9
+**sudo chown :\<your user\> /dev/bus/usb/003/001**
 
+:   changes the group of the raw USB node \"003/001\" from default
+    \"root\" to \"\<your user\>\"
 
- _=0_ default errors only
+You can also write a **udev (1)** rule for your adapter:
 
- _=1_ connections/disconnections
+**SUBSYSTEM==\"usb\", DRIVER==\"usb\", ATTR{idVendor}==\"0403\", ATTR{idProduct}==\"6001\", ATTR{serial}==\"AK0048A0\", GROUP=\"owsrv\"**
 
- _=2_ all high level calls
+:   saved as a file e.g. \"10-FTDI-LinkUSB.rules\" in
+    \"/etc/udev/rules.d/\", this rule will automate the process of
+    changing the group to \"owsrv\" of the raw USB node the LinkUSB
+    adapter with S/N:AK0048A0 is connected to.
 
- _=3_ data summary for each call
+Serial USB node
+---------------
 
- _=4_ details level
+Communication in FTDI mode accesses the RAW USB node and NOT the serial
+USB node your OS might have created automatically e.g. /dev/ttyUSB0.\
+As a side effect, if existing, the serial USB node e.g. /dev/ttyUSB0 is
+removed on successful starting of **owserver (1)**. After it\'s
+termination un- and re-plugging the adapter, or un- and reloading of the
+module ftdi_sio will recreate the serial USB node.
 
- _>4_ debugging chaff
+Finding FTDI related information on your USB adapter
+----------------------------------------------------
 
- _--error_level=9_ produces a lot of output
+**owusbprobe** is THE tool to find the information needed for direct
+FTDI addressing\
+However this tool might not yet be packaged in your version.
+Alternatively you can also use lsusb to find the usb node your adapter
+is connected to, and then use lsusb again on this very node:
 
-## CONFIGURATION FILE
+**sudo lsusb -D /path/to/your/raw/USB/device/node \|egrep \"idVendor\|idProduct\|iSerial\"**
 
+:   sudo is necessary to get the value of iSerial field, if the
+    permissions are still unchanged
 
-### -c file | --configuration file
- Name of an **owfs (5)** configuration file with more command line parameters 
+Examples FTDI addressing
+------------------------
 
-## HELP OPTIONS
- See also this man page and the web site http://www.owfs.org
+**owserver -d ftdi:s:0x0403:0x6001:A800bXHr**
 
-### \-h \-\-help=[device|cache|program|job|temperature]
- Shows basic summary of options.
+:   starts owserver with a LinkUSB (VID:0x0403,PID:0x6001,S/N:A800bXHr)
+    as bus master in DS2480B-based emulation mode with direct FTDI
+    access
 
- _device_ 1-wire bus master options
+**owserver \--link=ftdi:A800bXHr**
 
- _cache_ cache and communication size and timing
+:   starts owserver with a LinkUSB (S/N:A800bXHr) as bus master
+    identified by serial number only in native mode with direct FTDI
+    access
 
- _program_ mountpoint or TCP server settings
+TEMPERATURE SCALE OPTIONS
+=========================
 
- _job_ control and debugging options
+-C \--Celsius
+-------------
 
- _temperature_ Unique ID display format and temperature scale
+-F \--Fahrenheit
+----------------
 
-### \-V \-\-version
- _Version_ of this program and related libraries.
+-K \--Kelvin
+------------
 
-## TIME OPTIONS
- Timeouts for the bus masters were previously listed in _Device options._ Timeouts for the cache affect the time that data stays in memory. Default values are shown.
+-R \--Rankine
+-------------
 
-### --timeout_volatile=15
- Seconds until a  _volatile _ property expires in the cache. Volatile properties are those (like temperature) that change on their own.
+Temperature scale used for data output. Celsius is the default.
 
- Can be changed dynamically at  _/settings/timeout/volatile_
+Can also be changed within the program at
+*/settings/units/temperature_scale*
 
-### --timeout_stable=300
- Seconds until a  _stable _ property expires in the cache. Stable properties are those that shouldn't change unless explicitly changed. Memory contents for example.
+PRESSURE SCALE OPTIONS
+======================
 
- Can be changed dynamically at  _/settings/timeout/stable_
+\--mbar (default)
+-----------------
 
-### --timeout_directory=60
- Seconds until a  _directory _ listing expires in the cache. Directory lists are the 1-wire devices found on the bus.
+\--atm
+------
 
- Can be changed dynamically at  _/settings/timeout/directory_
+\--mmHg
+-------
 
-### --timeout_presence=120
- Seconds until the _presence_ and bus location of a 1-wire device expires in the cache.
+\--inHg
+-------
 
- Can be changed dynamically at  _/settings/timeout/presence_
+\--psi
+------
 
- **There are also timeouts for specific program responses:**
+\--Pa
+-----
 
-### --timeout_server=5
- Seconds until the expected response from the **owserver (1)** is deemed tardy.
+Pressure scale used for data output. Millibar is the default.
 
- Can be changed dynamically at  _/settings/timeout/server_
+Can also be changed within the program at
+*/settings/units/pressure_scale*
 
-### --timeout_ftp=900
- Seconds that an ftp session is kept alive.
+FORMAT OPTIONS
+==============
 
- Can be changed dynamically at  _/settings/timeout/ftp_
+Choose the representation of the 1-wire unique identifiers. OWFS uses
+these identifiers as unique directory names.
 
-## EXAMPLE
+Although several display formats are selectable, all must be in
+*family-id-crc8* form, unlike some other programs and the labelling on
+iButtons, which are *crc8-id-family* form.
 
+-f \--format=\"f\[.\]i\[\[.\]c\]\"
+----------------------------------
 
- owhttpd \-p 3001 \-d /dev/ttyS0 Web server runs on tcp port 3001, serial adapter at ttyS0
+Display format for the 1-wire devices. Each device has a 8byte address,
+consisting of:
 
- owhttpd \-p 3001 \-s littlehost:4304 \-\-error_level=3 Web server on port 3001, from _owserver_ process on host "littlehost", extensive error messages.
+*f*
 
- owhttpd \-p 3001 \-u \-u2 \-r Read-only web server on port 3001, using two usb adapters.
+:   family code, 1 byte
 
-## AVAILABILITY
- http://www.owfs.org
+*i*
 
-## SEE ALSO
+:   ID number, 6 bytes
 
+*c*
 
-### Programs
- **[owfs (1)](owfs)** **[owhttpd (1)](owhttpd)** **[owftpd (1)](owftpd)** **[owserver (1)](owserver)** **[owdir (1)](owdir)** **[owread (1)](owread)** **[owwrite (1)](owwrite)** **[owpresent (1)](owpresent)** **[owtap (1)](owtap)**
+:   CRC checksum, 1 byte
 
-### Configuration and testing
- **[owfs (5)](owfs)** **[owfs.aliasfile (5)](owfs.aliasfile)** **[owtap (1)](owtap)** **[owmon (1)](owmon)**
+Possible formats are *f.i* (default, 01.A1B2C3D4E5F6), *fi fic f.ic
+f.i.c* and *fi.c*
 
-### Language bindings
- **[owtcl (3)](owtcl)** **[owperl (3)](owperl)** **[owcapi (3)](owcapi)**
+All formats are accepted as input, but the output will be in the
+specified format.
 
-### Clocks
- **[DS1427 (3)](DS1427)** **[DS1904(3) DS1994](DS1904(3))** **[(3) DS2404]((3))** **[(3) DS2404S]((3))** **[(3) DS2415]((3))** **[(3) DS2417]((3))** **(3)**
+The address elements can be retrieved from a device entry in owfs by the
+*family, id and crc8* properties, and as a whole with *address.* The
+reversed id and address can be retrieved as *r_id* and *r_address.*
 
-### ID
- **[DS2401 (3)](DS2401)** **[DS2411 (3)](DS2411)** **[DS1990A (3)](DS1990A)**
+JOB CONTROL OPTIONS
+===================
 
-### Memory
- **[DS1982 (3)](DS1982)** **[DS1985 (3)](DS1985)** **[DS1986 (3)](DS1986)** **[DS1991 (3)](DS1991)** **[DS1992 (3)](DS1992)** **[DS1993 (3)](DS1993)** **[DS1995 (3)](DS1995)** **[DS1996 (3)](DS1996)** **[DS2430A (3)](DS2430A)** **[DS2431 (3)](DS2431)** **[DS2433 (3)](DS2433)** **[DS2502 (3)](DS2502)** **[DS2506 (3)](DS2506)** **[DS28E04 (3)](DS28E04)** **[DS28EC20 (3)](DS28EC20)**
+-r \--readonly
+--------------
 
-### Switches
- **[DS2405 (3)](DS2405)** **[DS2406 (3)](DS2406)** **[DS2408 (3)](DS2408)** **[DS2409 (3)](DS2409)** **[DS2413 (3)](DS2413)** **[DS28EA00 (3)](DS28EA00)**
+-w \--write
+-----------
 
-### Temperature
- **[DS1822 (3)](DS1822)** **[DS1825 (3)](DS1825)** **[DS1820 (3)](DS1820)** **[DS18B20 (3)](DS18B20)** **[DS18S20 (3)](DS18S20)** **[DS1920 (3)](DS1920)** **[DS1921 (3)](DS1921)** **[DS1821 (3)](DS1821)** **[DS28EA00 (3)](DS28EA00)** **[DS28E04 (3)](DS28E04)**
+Do we allow writing to the 1-wire bus (writing memory, setting switches,
+limits, PIOs)? The *write* option is available for symmetry, it\'s the
+default.
 
-### Humidity
- **[DS1922 (3)](DS1922)**
+-P \--pid-file filename
+-----------------------
 
-### Voltage
- **[DS2450 (3)](DS2450)**
+Places the PID \-- process ID of owfs into the specified filename.
+Useful for startup scripts control.
 
-### Resistance
- **[DS2890 (3)](DS2890)**
+\--background \| \--foreground
+------------------------------
 
-### Multifunction (current, voltage, temperature)
- **[DS2436 (3)](DS2436)** **[DS2437 (3)](DS2437)** **[DS2438 (3)](DS2438)** **[DS2751 (3)](DS2751)** **[DS2755 (3)](DS2755)** **[DS2756 (3)](DS2756)** **[DS2760 (3)](DS2760)** **[DS2770 (3)](DS2770)** **[DS2780 (3)](DS2780)** **[DS2781 (3)](DS2781)** **[DS2788 (3)](DS2788)** **[DS2784 (3)](DS2784)**
+Whether the program releases the console and runs in the *background*
+after evaluating command line options. *background* is the default.
 
-### Counter
- **[DS2423 (3)](DS2423)**
+\--error_print=0\|1\|2\|3
+-------------------------
 
-### LCD Screen
- **[LCD (3)](LCD)** **[DS2408 (3)](DS2408)**
+*=0*
 
-### Crypto
- **[DS1977 (3)](DS1977)**
+:   default mixed destination: stderr foreground / syslog background
 
-### Pressure
- **[DS2406 (3)](DS2406)** **[-- TAI8570](--)**
+*=1*
 
-## AUTHOR
- Paul Alfille (paul.alfille@gmail.com) 
+:   syslog only
+
+*=2*
+
+:   stderr only
+
+*=3*
+
+:   /dev/null (quiet mode).
+
+\--error_level=0..9
+-------------------
+
+*=0*
+
+:   default errors only
+
+*=1*
+
+:   connections/disconnections
+
+*=2*
+
+:   all high level calls
+
+*=3*
+
+:   data summary for each call
+
+*=4*
+
+:   details level
+
+*\>4*
+
+:   debugging chaff
+
+*\--error_level=9* produces a lot of output
+
+CONFIGURATION FILE
+==================
+
+-c file \| \--configuration file
+--------------------------------
+
+Name of an **owfs (5)** configuration file with more command line
+parameters
+
+HELP OPTIONS
+============
+
+See also this man page and the web site http://www.owfs.org
+
+-h \--help=\[device\|cache\|program\|job\|temperature\]
+-------------------------------------------------------
+
+Shows basic summary of options.
+
+*device*
+
+:   1-wire bus master options
+
+*cache*
+
+:   cache and communication size and timing
+
+*program*
+
+:   mountpoint or TCP server settings
+
+*job*
+
+:   control and debugging options
+
+*temperature*
+
+:   Unique ID display format and temperature scale
+
+-V \--version
+-------------
+
+*Version* of this program and related libraries.
+
+TIME OPTIONS
+============
+
+Timeouts for the bus masters were previously listed in *Device options.*
+Timeouts for the cache affect the time that data stays in memory.
+Default values are shown.
+
+\--timeout_volatile=15
+----------------------
+
+Seconds until a *volatile* property expires in the cache. Volatile
+properties are those (like temperature) that change on their own.
+
+Can be changed dynamically at */settings/timeout/volatile*
+
+\--timeout_stable=300
+---------------------
+
+Seconds until a *stable* property expires in the cache. Stable
+properties are those that shouldn\'t change unless explicitly changed.
+Memory contents for example.
+
+Can be changed dynamically at */settings/timeout/stable*
+
+\--timeout_directory=60
+-----------------------
+
+Seconds until a *directory* listing expires in the cache. Directory
+lists are the 1-wire devices found on the bus.
+
+Can be changed dynamically at */settings/timeout/directory*
+
+\--timeout_presence=120
+-----------------------
+
+Seconds until the *presence* and bus location of a 1-wire device expires
+in the cache.
+
+Can be changed dynamically at */settings/timeout/presence*
+
+**There are also timeouts for specific program responses:**
+
+\--timeout_server=5
+-------------------
+
+Seconds until the expected response from the **owserver (1)** is deemed
+tardy.
+
+Can be changed dynamically at */settings/timeout/server*
+
+\--timeout_ftp=900
+------------------
+
+Seconds that an ftp session is kept alive.
+
+Can be changed dynamically at */settings/timeout/ftp*
+
+EXAMPLE
+=======
+
+owhttpd -p 3001 -d /dev/ttyS0
+
+:   Web server runs on tcp port 3001, serial adapter at ttyS0
+
+owhttpd -p 3001 -s littlehost:4304 \--error_level=3
+
+:   Web server on port 3001, from *owserver* process on host
+    \"littlehost\", extensive error messages.
+
+owhttpd -p 3001 -u -u2 -r
+
+:   Read-only web server on port 3001, using two usb adapters.
+
+AVAILABILITY
+============
+
+http://www.owfs.org
+
+SEE ALSO
+========
+
+Programs
+--------
+
+**owfs (1) owhttpd (1) owftpd (1) owserver (1)** **owdir (1) owread (1)
+owwrite (1) owpresent (1)** **owtap (1)**
+
+Configuration and testing
+-------------------------
+
+**owfs (5) owfs.aliasfile (5) owtap (1) owmon (1)**
+
+Language bindings
+-----------------
+
+**owtcl (3) owperl (3) owcapi (3)**
+
+Clocks
+------
+
+**DS1427 (3) DS1904(3) DS1994 (3) DS2404 (3) DS2404S (3) DS2415 (3)
+DS2417 (3)**
+
+ID
+--
+
+**DS2401 (3) DS2411 (3) DS1990A (3)**
+
+Memory
+------
+
+**DS1982 (3) DS1985 (3) DS1986 (3) DS1991 (3) DS1992 (3) DS1993 (3)
+DS1995 (3) DS1996 (3) DS2430A (3) DS2431 (3) DS2433 (3) DS2502 (3)
+DS2506 (3) DS28E04 (3) DS28EC20 (3)**
+
+Switches
+--------
+
+**DS2405 (3) DS2406 (3) DS2408 (3) DS2409 (3) DS2413 (3) DS28EA00 (3)**
+
+Temperature
+-----------
+
+**DS1822 (3) DS1825 (3) DS1820 (3) DS18B20 (3) DS18S20 (3) DS1920 (3)
+DS1921 (3) DS1821 (3) DS28EA00 (3) DS28E04 (3)**
+
+Humidity
+--------
+
+**DS1922 (3)**
+
+Voltage
+-------
+
+**DS2450 (3)**
+
+Resistance
+----------
+
+**DS2890 (3)**
+
+Multifunction (current, voltage, temperature)
+---------------------------------------------
+
+**DS2436 (3) DS2437 (3) DS2438 (3) DS2751 (3) DS2755 (3) DS2756 (3)
+DS2760 (3) DS2770 (3) DS2780 (3) DS2781 (3) DS2788 (3) DS2784 (3)**
+
+Counter
+-------
+
+**DS2423 (3)**
+
+LCD Screen
+----------
+
+**LCD (3) DS2408 (3)**
+
+Crypto
+------
+
+**DS1977 (3)**
+
+Pressure
+--------
+
+**DS2406 (3) \-- TAI8570**
+
+AUTHOR
+======
+
+Paul Alfille (paul.alfille\@gmail.com)
