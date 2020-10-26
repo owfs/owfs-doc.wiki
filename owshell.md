@@ -10,53 +10,53 @@ SYNOPSIS
 Minimal options
 ---------------
 
-**owdir** *-s* \[host:\]port \[directory\]\
-**owread** *-s* \[host:\]port filepath\
-**owwrite** *-s* \[host:\]port filepath value\
-**owget** *-s* \[host:\]port \[directory\] \| filepath\
+**owdir** *-s* \[host:\]port \[directory\]  
+**owread** *-s* \[host:\]port filepath  
+**owwrite** *-s* \[host:\]port filepath value  
+**owget** *-s* \[host:\]port \[directory\] | filepath  
 
 Server discovery
 ----------------
 
-**owdir** *\--autoserver* \[directory\]\
-**owread** *\--autoserver* filepath\
-**owwrite** *\--autoserver* filepath value\
-**owget** *\--autoserver* \[directory\] \| filepath\
+**owdir** *--autoserver* \[directory\]  
+**owread** *--autoserver* filepath  
+**owwrite** *--autoserver* filepath value  
+**owget** *--autoserver* \[directory\] | filepath  
 
 Full options
 ------------
 
-**owdir** *-q \--quiet* *-f \--format* f\[.\]i\[\[.\]c\] \] \[ *\--dir*
-\] *-s* \[host:\]port \[directory\] \[directory2 \...\]
+**owdir** *-q --quiet* *-f --format* f\[.\]i\[\[.\]c\] \] \[ *--dir* \]
+*-s* \[host:\]port \[directory\] \[directory2 ...\]
 
-**owread** *-q \--quiet* *-C \--celsius* *-K \--kelvin* *-F
-\--fahrenheit* *-R \--rankine* \[ *\--hex* \] \[ *\--start=* offset \]
-\[ *\--size=* bytes \] *-s* \[host:\]port filepath \[filepath2 \...\]
+**owread** *-q --quiet* *-C --celsius* *-K --kelvin* *-F --fahrenheit*
+*-R --rankine* \[ *--hex* \] \[ *--start=* offset \] \[ *--size=* bytes
+\] *-s* \[host:\]port filepath \[filepath2 ...\]
 
-**owwrite** *-q \--quiet* *-C \--celsius* *-K \--kelvin* *-F
-\--fahrenheit* *-R \--rankine* \[ *\--hex* \] \[ *\--start=* offset \]
-*-s* \[host:\]port filepath value \[filepath2 value2 \...\]
+**owwrite** *-q --quiet* *-C --celsius* *-K --kelvin* *-F --fahrenheit*
+*-R --rankine* \[ *--hex* \] \[ *--start=* offset \] *-s* \[host:\]port
+filepath value \[filepath2 value2 ...\]
 
-**owget** *-q \--quiet* *-f \--format* f\[.\]i\[\[.\]c\] *-C \--celsius*
-*-K \--kelvin* *-F \--fahrenheit* *-R \--rankine* \[ *\--hex* \] \[
-*\--start=* offset \] \[ *\--size=* bytes \] \[ *\--dir* \] *-s*
-\[host:\]port \[directory\] \| filepath\
+**owget** *-q --quiet* *-f --format* f\[.\]i\[\[.\]c\] *-C --celsius*
+*-K --kelvin* *-F --fahrenheit* *-R --rankine* \[ *--hex* \] \[
+*--start=* offset \] \[ *--size=* bytes \] \[ *--dir* \] *-s*
+\[host:\]port \[directory\] | filepath  
 
 Version
 -------
 
-**owdir** *-V \--version*\
-**owread** *-V \--version*\
-**owwrite** *-V \--version*\
-**owget** *-V \--version*\
+**owdir** *-V --version*  
+**owread** *-V --version*  
+**owwrite** *-V --version*  
+**owget** *-V --version*  
 
 Help
 ----
 
-**owdir** *-h \| \--help*\
-**owread** *-h \| \--help*\
-**owwrite** *-h \| \--help*\
-**owget** *-h \| \--help*\
+**owdir** *-h | --help*  
+**owread** *-h | --help*  
+**owwrite** *-h | --help*  
+**owget** *-h | --help*  
 
 DESCRIPTION
 ===========
@@ -149,7 +149,7 @@ owwrite
 **owwrite** performs a change of a property, changing a 1-wire device
 setting or writing to memory. It is the equivalent of
 
-> *echo value \> filepath*
+> *echo value &gt; filepath*
 
 in the **owfs (1)** filesystem.
 
@@ -163,11 +163,11 @@ a directory, and if that fails as a 1-wire property.
 STANDARD OPTIONS
 ================
 
-\--autoserver
--------------
+--autoserver
+------------
 
 Find an *owserver* using the Service Discovery protocol. Essentially
-Apple\'s Bonjour (aka zeroconf). Only the first *owserver* will be used,
+Apple's Bonjour (aka zeroconf). Only the first *owserver* will be used,
 and that choice is probably arbitrary.
 
 -s \[host:\]port
@@ -178,14 +178,14 @@ a physical 1-wire bus. This allows multiple processes to share the same
 bus. The *owserver* process can be local or remote.
 
 If the server option is not specified, the default is the local machine
-and the IANA allocated default port of 4304. Thus \"-s localhost:4304\"
-is the equivalent.
+and the IANA allocated default port of 4304. Thus "-s localhost:4304" is
+the equivalent.
 
 DATA OPTIONS
 ============
 
-\--hex
-======
+--hex
+=====
 
 Hexadecimal mode. For reading data, each byte of character will be
 displayed as two characrters 0-9ABCDEF. Most useful for reading memory
@@ -194,57 +194,54 @@ locations. No spaces between data.
 Writing data in hexadecimal mode just means that the data should be
 given as one long hexadecimal string.
 
-\--start=offset
-===============
+--start=offset
+==============
 
 Read or write memory locations starting at the offset byte rather than
 the beginning. An offset of 0 means the beginning (and is the default).
 
-\--size=bytes
-=============
+--size=bytes
+============
 
 Read up to the specified number of bytes of a memory location.
 
 HELP OPTIONS
 ============
 
--h \--help
-----------
+-h --help
+---------
 
 Shows (this) basic summary of options.
 
--V \--version
--------------
+-V --version
+------------
 
 *Version* of this program.
 
 DISPLAY OPTIONS
 ===============
 
-\--dir
-------
+--dir
+-----
 
 Modify the display of directories to indicate which entries are also
-directories. A directory member will have a trailing \'/\' if it is a
+directories. A directory member will have a trailing '/' if it is a
 directory itself. This aids recursive searches.
 
--f \--format f\[.\]i\[\[.\]c\]
-------------------------------
+-f --format f\[.\]i\[\[.\]c\]
+-----------------------------
 
 Display format for the 1-wire devices. Each device has a 8 byte address,
 consisting of:
 
-*f*
+*f*  
+family code, 1 byte
 
-:   family code, 1 byte
+*i*  
+ID number, 6 bytes
 
-*i*
-
-:   ID number, 6 bytes
-
-*c*
-
-:   CRC checksum, 1 byte
+*c*  
+CRC checksum, 1 byte
 
 Possible formats are *f.i* (default, 01.A1B2C3D4E5F6), *fi fic f.ic
 f.i.c* and *fi.c*
@@ -255,20 +252,17 @@ specified format.
 EXAMPLE
 =======
 
-owdir -s 3000 \--format fic
+owdir -s 3000 --format fic  
+Get the device listing (full 16 hex digits, no dots) from the local
+*owserver* at port 3000
 
-:   Get the device listing (full 16 hex digits, no dots) from the local
-    *owserver* at port 3000
+owread -F --autoserver 51.125499A32000/typeK/temperature  
+Read temperature from the DS2751-based thermocouple on an
+auto-discovered *owserver* Temperature in fahrenheit.
 
-owread -F \--autoserver 51.125499A32000/typeK/temperature
-
-:   Read temperature from the DS2751-based thermocouple on an
-    auto-discovered *owserver* Temperature in fahrenheit.
-
-owwrite -s 10.0.1.2:3001 32.000800AD23110/pages/page.1 \"Passed\"
-
-:   Connect to a OWFS server process ( *owserver* ) that was started on
-    another machine at tcp port 3001 and write to the memory of a DS2780
+owwrite -s 10.0.1.2:3001 32.000800AD23110/pages/page.1 "Passed"  
+Connect to a OWFS server process ( *owserver* ) that was started on
+another machine at tcp port 3001 and write to the memory of a DS2780
 
 SEE ALSO
 ========
@@ -357,7 +351,7 @@ Crypto
 Pressure
 --------
 
-**DS2406 (3) \-- TAI8570**
+**DS2406 (3) -- TAI8570**
 
 AVAILABILITY
 ============
@@ -367,4 +361,4 @@ http://www.owfs.org
 AUTHOR
 ======
 
-Paul Alfille (paul.alfille\@gmail.com)
+Paul Alfille (paul.alfille@gmail.com)

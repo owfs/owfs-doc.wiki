@@ -8,14 +8,13 @@ SYNOPSIS
 
 1-wire LCD controller by Louis Swart
 
-**FF** \[.\]XXXXXXXXXXXX\[XX\]\[/\[ **backlight** \|
-**counters.\[0-3\|ALL\]** \| **cumulative.\[0-3\|ALL\]** \|
-**branch.\[0-1\|ALL\]** \| **data** \| **gpio.\[0-3\|ALL\]** \|
-**LCDon** \| **line16.\[0-3\|ALL\]** \| **line20.\[0-3\|ALL\]** \|
-**line40.\[0\|1\|ALL\]** \| **memory** \| **register** \| **screen16**
-\| **screen20** \| **screen40** \| **version** \| **address** \|
-**crc8** \| **id** \| **locator** \| **r_address** \| **r_id** \|
-**r_locator** \| **type** \]\]
+**FF** \[.\]XXXXXXXXXXXX\[XX\]\[/\[ **backlight** |
+**counters.\[0-3|ALL\]** | **cumulative.\[0-3|ALL\]** |
+**branch.\[0-1|ALL\]** | **data** | **gpio.\[0-3|ALL\]** | **LCDon** |
+**line16.\[0-3|ALL\]** | **line20.\[0-3|ALL\]** | **line40.\[0|1|ALL\]**
+| **memory** | **register** | **screen16** | **screen20** | **screen40**
+| **version** | **address** | **crc8** | **id** | **locator** |
+**r\_address** | **r\_id** | **r\_locator** | **type** \]\]
 
 FAMILY CODE
 ===========
@@ -28,83 +27,83 @@ SPECIAL PROPERTIES
 backlight
 ---------
 
-*write-only,yes-no*\
+*write-only,yes-no*  
 Write a non-zero value to turn on the LCD backlight. Write zero to turn
 off.
 
 counters\[0-3,ALL\]
 -------------------
 
-*read-only,unsigned integer*\
+*read-only,unsigned integer*  
 Read the number of times the gpio has been externally changed. If wired
 to a push switch, will count twice per button press. The LCD firmware
 resets all the counter when any one is read. Use the *ALL* extension to
 read them all, simultaneously, or use the *cumulative* property
-instead.\
+instead.  
 *ALL* is an aggregate of the properties, comma separated. Read
 atomically.
 
 cumulative\[0-3,ALL\]
 ---------------------
 
-*read-write,unsigned integer*\
+*read-write,unsigned integer*  
 Cumulative sum of the *counters* property. To reset, write a zero. The
 cumulative counter can have any value written, which allows preservation
 of counts across program restarts if the value at program termination is
-stored.\
+stored.  
 Reading *cumulative* will reset the *counters* property. All the
 cumulative counters will be updated so that no counts will be lost.
 Reads of *counters* can be interspersed without losing *cumulative*
-accuracy.\
+accuracy.  
 Note: *cumulative* requires the *caching* system be compiled into
-libow.\
+libow.  
 *ALL* is an aggregate of the properties, comma separated.
 
 data
 ----
 
-*read-write,unsigned int*\
+*read-write,unsigned int*  
 Contents of the LCD data byte (see datasheet). Not usually needed.
 
 LCDon
 -----
 
-*write-only,yes-no*\
+*write-only,yes-no*  
 Write a non-zero value to turn on the LCD screen (also clears). Write a
 zero to turn off.
 
 line16\[0-3,ALL\] line20\[0-3,ALL\] line40\[0-1,ALL\]
 -----------------------------------------------------
 
-*write-only,ascii*\
+*write-only,ascii*  
 Write text to the LCD screen. Assumes 16/20/40 char width. (Cannot be
-determined from controller).\
+determined from controller).  
 *ALL* is an aggregate of the properties, comma separated. Each is set in
 turn.
 
 memory
 ------
 
-*read-write,binary*\
+*read-write,binary*  
 112 bytes of on-board memory.
 
 register
 --------
 
-*read-write,unsigned int*\
+*read-write,unsigned int*  
 Contents of the LCD register (see datasheet). Not usually needed.
 
 screen16 screen20 screen40
 --------------------------
 
-*write-only,ascii*\
+*write-only,ascii*  
 Write text to the LCD screen. Assumes 16/20/40 char width. (Cannot be
-determined from controller).\
+determined from controller).  
 
 version
 -------
 
-*read-only,ascii*\
+*read-only,ascii*  
 Self-reported LCD controller version. 16 bytes.
 
 STANDARD PROPERTIES
@@ -113,20 +112,20 @@ STANDARD PROPERTIES
 address
 -------
 
-r_address
----------
+r\_address
+----------
 
-*read-only, ascii*\
+*read-only, ascii*  
 The entire 64-bit unique ID. Given as upper case hexadecimal digits
-(0-9A-F).\
-*address* starts with the *family* code\
+(0-9A-F).  
+*address* starts with the *family* code  
 *r address* is the *address* in reverse order, which is often used in
 other applications and labeling.
 
 crc8
 ----
 
-*read-only, ascii*\
+*read-only, ascii*  
 The 8-bit error correction portion. Uses cyclic redundancy check.
 Computed from the preceding 56 bits of the unique ID number. Given as
 upper case hexadecimal digits (0-9A-F).
@@ -134,47 +133,48 @@ upper case hexadecimal digits (0-9A-F).
 family
 ------
 
-*read-only, ascii*\
+*read-only, ascii*  
 The 8-bit family code. Unique to each *type* of device. Given as upper
 case hexadecimal digits (0-9A-F).
 
 id
 --
 
-r_id
-----
+r\_id
+-----
 
-*read-only, ascii*\
+*read-only, ascii*  
 The 48-bit middle portion of the unique ID number. Does not include the
-family code or CRC. Given as upper case hexadecimal digits (0-9A-F).\
+family code or CRC. Given as upper case hexadecimal digits (0-9A-F).  
 *r id* is the *id* in reverse order, which is often used in other
 applications and labeling.
 
 locator
 -------
 
-r_locator
----------
+r\_locator
+----------
 
-*read-only, ascii*\
+*read-only, ascii*  
 Uses an extension of the 1-wire design from iButtonLink company that
 associated 1-wire physical connections with a unique 1-wire code. If the
 connection is behind a **Link Locator** the *locator will show a unique
-8-byte number (16 character hexadecimal) starting with family code FE.*\
+8-byte number (16 character hexadecimal) starting with family code
+FE.*  
 If no **Link Locator** is between the device and the master, the
-*locator* field will be all FF.\
+*locator* field will be all FF.  
 *r locator* is the *locator* in reverse order.
 
 present (DEPRECATED)
 --------------------
 
-*read-only, yes-no*\
+*read-only, yes-no*  
 Is the device currently *present* on the 1-wire bus?
 
 type
 ----
 
-*read-only, ascii*\
+*read-only, ascii*  
 Part name assigned by Dallas Semi. E.g. *DS2401* Alternative packaging
 (iButton vs chip) will not be distiguished.
 
@@ -229,9 +229,9 @@ LCD
 ---
 
 The **LCD (3)** controller is a microprocessor driven device that
-simulates the operation of 1-wire devices. It\'s creator has arbitrarily
+simulates the operation of 1-wire devices. It's creator has arbitrarily
 chosen the *family code* FF. The controller requires external power.
-Full details are available from the designer.\
+Full details are available from the designer.  
 The main draw of the **LCD** controller is as any easy way to provide
 output to users.
 
@@ -241,17 +241,14 @@ ADDRESSING
 All 1-wire devices are factory assigned a unique 64-bit address. This
 address is of the form:
 
-**Family Code**
+**Family Code**  
+8 bits
 
-:   8 bits
+**Address**  
+48 bits
 
-**Address**
-
-:   48 bits
-
-**CRC**
-
-:   8 bits
+**CRC**  
+8 bits
 
 Addressing under OWFS is in hexadecimal, of form:
 
@@ -266,8 +263,8 @@ be correct.
 DATASHEET
 =========
 
-\
-Available from http://www.louisswart.co.za/1-Wire_index.html
+  
+Available from http://www.louisswart.co.za/1-Wire\_index.html
 
 SEE ALSO
 ========
@@ -374,4 +371,4 @@ http://www.owfs.org
 AUTHOR
 ======
 
-Paul Alfille (paul.alfille\@gmail.com)
+Paul Alfille (paul.alfille@gmail.com)

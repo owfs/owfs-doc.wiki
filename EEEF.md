@@ -1,11 +1,10 @@
 NAME
 ====
 
-**UVI, Moisture, Barometer, HUB**
-
-:   \- HobbyBoards EE/EF Microprocessor-based slaves: Ultra Violet (UV)
-    Index sensor, Soil and Leaf moisture measurements, Barometer,
-    4-channel hub with switchable branches
+**UVI, Moisture, Barometer, HUB**  
+\- HobbyBoards EE/EF Microprocessor-based slaves: Ultra Violet (UV)
+Index sensor, Soil and Leaf moisture measurements, Barometer, 4-channel
+hub with switchable branches
 
 SYNOPSIS
 ========
@@ -13,61 +12,56 @@ SYNOPSIS
 General EE device
 -----------------
 
-**EE** \[.\]XXXXXXXXXXXX\[XX\]\[/\[ **temperature** \| **version** \|
-**type_number** \| **temperature_offset** \| **address** \| **crc8** \|
-**id** \| **locator** \| **r_address** \| **r_id** \| **r_locator** \|
+**EE** \[.\]XXXXXXXXXXXX\[XX\]\[/\[ **temperature** | **version** |
+**type\_number** | **temperature\_offset** | **address** | **crc8** |
+**id** | **locator** | **r\_address** | **r\_id** | **r\_locator** |
 **type** \]\]
 
 UVI sensor
 ----------
 
-**EE** \[.\]XXXXXXXXXXXX\[XX\]\[/\[ **UVI/UVI** \| **UVI/UVI_offset** \|
-**UVI/in_case** \| **UVI/valid** \| **temperature** \| **version** \|
-**type_number** \| **temperature_offset** \]\]
+**EE** \[.\]XXXXXXXXXXXX\[XX\]\[/\[ **UVI/UVI** | **UVI/UVI\_offset** |
+**UVI/in\_case** | **UVI/valid** | **temperature** | **version** |
+**type\_number** | **temperature\_offset** \]\]
 
 General EF device
 -----------------
 
-**EF** \[.\]XXXXXXXXXXXX\[XX\]\[/\[ **version** \| **type_number** \|
-**address** \| **crc8** \| **id** \| **locator** \| **r_address** \|
-**r_id** \| **r_locator** \| **type** \]\]
+**EF** \[.\]XXXXXXXXXXXX\[XX\]\[/\[ **version** | **type\_number** |
+**address** | **crc8** | **id** | **locator** | **r\_address** |
+**r\_id** | **r\_locator** | **type** \]\]
 
 Moisture Meter
 --------------
 
-**moisture/sensor.\[0-3\|ALL\]**\
-**moisture/is_moisture.\[0-3\|ALL\|BYTE\]** \|
-**moisture/is_leaf.\[0-3\|ALL\|BYTE\]**\
-**moisture/calibrate/min** \| **moisture/calibrate/max** \|
-**moisture/calibrate/raw.\[0-4\|ALL\]**
+**moisture/sensor.\[0-3|ALL\]**  
+**moisture/is\_moisture.\[0-3|ALL|BYTE\]** |
+**moisture/is\_leaf.\[0-3|ALL|BYTE\]**  
+**moisture/calibrate/min** | **moisture/calibrate/max** |
+**moisture/calibrate/raw.\[0-4|ALL\]**
 
 Hub
 ---
 
-**hub/branch.\[0-3\|ALL\|BYTE\]** \| **hub/short.\[0-3\|ALL\|BYTE\]**
+**hub/branch.\[0-3|ALL|BYTE\]** | **hub/short.\[0-3|ALL|BYTE\]**
 
 FAMILY CODE
 ===========
 
-*EE*
+*EE*  
+Device with temperature
 
-:   Device with temperature
+*EE*  
+UVI
 
-*EE*
+*EF*  
+Device without temperature
 
-:   UVI
+*EF*  
+Moisture Meter
 
-*EF*
-
-:   Device without temperature
-
-*EF*
-
-:   Moisture Meter
-
-*EF*
-
-:   Hub
+*EF*  
+Hub
 
 TEMPERATURE PROPERTIES
 ======================
@@ -75,14 +69,14 @@ TEMPERATURE PROPERTIES
 temperature
 -----------
 
-*read-only, floating point*\
+*read-only, floating point*  
 Temperature read every 30 seconds. Resolution .5C (uses an on-board
 DS18B20). Temperature is only present in the EE-series devices.
 
-temperature_offset
-------------------
+temperature\_offset
+-------------------
 
-*read-write, floating point*\
+*read-write, floating point*  
 Offset stored on device to apply to temperature readings.
 
 UVI PROPERTIES
@@ -91,23 +85,23 @@ UVI PROPERTIES
 UVI/UVI
 -------
 
-*read-only floating point*\
+*read-only floating point*  
 UV Index (ultraviolet index) in the range 0.0 to 16.0 resolution .1
 
 Only the UVI version of the EE device has a UVI sensor. Readings made
 every .5 seconds.
 
-UVI/UVI_offset
---------------
+UVI/UVI\_offset
+---------------
 
-*read-write, floating point*\
+*read-write, floating point*  
 Signed offset to apply to the UVI measurement. Stored on-device
 non-volatile.
 
-UVI/in_case
------------
+UVI/in\_case
+------------
 
-*read-write, yes-no*\
+*read-write, yes-no*  
 Flag to apply compensation for the protective case. Stored on-device
 non-volatile.
 
@@ -123,40 +117,36 @@ Moisture Meter
 moisture/sensor.0 .. moisture/sensor.3 moisture/sensor.ALL
 ----------------------------------------------------------
 
-*read-only integer*\
+*read-only integer*  
 Up to 4 sensors reading moisture can be attached. *OWFS* addresses the
 sensors as 0 through 3 while the datasheet uses 1-4. Two types of
 external sensors are supported (and the data range):
 
-Watermark Soil Moisture Sensor
+Watermark Soil Moisture Sensor  
+0-199
 
-:   0-199
+Leaf Wetness Sensor  
+0-99
 
-Leaf Wetness Sensor
+moisture/is\_moisture.0 .. moisture/is\_moisture.3 moisture/is\_moisture.ALL
+----------------------------------------------------------------------------
 
-:   0-99
+moisture/is\_leaf.0 .. moisture/is\_leaf.3 moisture/is\_leaf.ALL
+----------------------------------------------------------------
 
-moisture/is_moisture.0 .. moisture/is_moisture.3 moisture/is_moisture.ALL
--------------------------------------------------------------------------
-
-moisture/is_leaf.0 .. moisture/is_leaf.3 moisture/is_leaf.ALL
--------------------------------------------------------------
-
-*read-write yes_no*\
+*read-write yes\_no*  
 Set or get the type of sensor attached to each channel. Note that *OWFS*
 addresses the sensors as 0 through 3 while the datasheet uses 1-4. Two
 types of external sensors are supported:
 
-Watermark Soil Moisture
+Watermark Soil Moisture  
+Sensor
 
-:   Sensor
+Leaf Wetness  
+Sensor
 
-Leaf Wetness
-
-:   Sensor
-
-Note that *is_leaf* and *is_moisture* are complementary and clearing one
-sets the other.
+Note that *is\_leaf* and *is\_moisture* are complementary and clearing
+one sets the other.
 
 moisture/calibrate/min
 ----------------------
@@ -164,14 +154,14 @@ moisture/calibrate/min
 moisture/calibrate/max
 ----------------------
 
-*read-write unsigned integer*\
+*read-write unsigned integer*  
 Set or get the upper and lower range for the raw data for leaf wetness
 scaling. See the datasheet for details.
 
 moisture/calibrate/raw.0 .. moisture/calibrate/raw.3 moisture/calibrate/raw.ALL
 -------------------------------------------------------------------------------
 
-*read-only unsigned integer*\
+*read-only unsigned integer*  
 Read the raw leaf wetness values for setting scaling. See the datasheet
 for details. Note that *OWFS* addresses the sensors as 0 through 3 while
 the datasheet uses 1-4.
@@ -184,7 +174,7 @@ Hub
 hub/branch.0 .. hub/branch.3 hub/branch.ALL hub/branch.BYTE
 -----------------------------------------------------------
 
-*read-write, yes-no*\
+*read-write, yes-no*  
 The HobbyBoards hub has four 1-wire bus lines. Each branch is
 electricaly isolated from reflections and shorts, and can be optionally
 excluded from the 1-wire network.
@@ -199,9 +189,9 @@ The easiest way to turn all the branches on is to write 15 (0x0F) to
 hub/short.0 .. hub/short.3 hub/short.ALL hub/short.BYTE
 -------------------------------------------------------
 
-*read-only, yes-no*\
-Is the corresponding branch in \"short\" condition? (Electrically
-shorted out).
+*read-only, yes-no*  
+Is the corresponding branch in "short" condition? (Electrically shorted
+out).
 
 IDENTIFICATION PROPERTIES
 =========================
@@ -209,7 +199,7 @@ IDENTIFICATION PROPERTIES
 version
 -------
 
-*read-only, ascii*\
+*read-only, ascii*  
 Firmware version for the EE/EF device. Reported in nn.nn format where nn
 is major/minor decimal value.
 
@@ -217,32 +207,27 @@ Note: This format was changed as of version owfs-2.9p6 at the request of
 the HobbyBoards. Formerly reported in HH.HH format where HH is a hex
 digit (0-9A-F).
 
-type_number
------------
+type\_number
+------------
 
-*read-only, integer*\
+*read-only, integer*  
 Index of the type of sensor built into this device. Current known
 assignments:
 
-1
+1  
+UVI (Ultraviolet index)
 
-:   UVI (Ultraviolet index)
+2  
+Moisture meter
 
-2
+3  
+Moisture meter with datalogger
 
-:   Moisture meter
+4  
+Sniffer
 
-3
-
-:   Moisture meter with datalogger
-
-4
-
-:   Sniffer
-
-5
-
-:   Hub
+5  
+Hub
 
 STANDARD PROPERTIES
 ===================
@@ -250,20 +235,20 @@ STANDARD PROPERTIES
 address
 -------
 
-r_address
----------
+r\_address
+----------
 
-*read-only, ascii*\
+*read-only, ascii*  
 The entire 64-bit unique ID. Given as upper case hexadecimal digits
-(0-9A-F).\
-*address* starts with the *family* code\
+(0-9A-F).  
+*address* starts with the *family* code  
 *r address* is the *address* in reverse order, which is often used in
 other applications and labeling.
 
 crc8
 ----
 
-*read-only, ascii*\
+*read-only, ascii*  
 The 8-bit error correction portion. Uses cyclic redundancy check.
 Computed from the preceding 56 bits of the unique ID number. Given as
 upper case hexadecimal digits (0-9A-F).
@@ -271,47 +256,48 @@ upper case hexadecimal digits (0-9A-F).
 family
 ------
 
-*read-only, ascii*\
+*read-only, ascii*  
 The 8-bit family code. Unique to each *type* of device. Given as upper
 case hexadecimal digits (0-9A-F).
 
 id
 --
 
-r_id
-----
+r\_id
+-----
 
-*read-only, ascii*\
+*read-only, ascii*  
 The 48-bit middle portion of the unique ID number. Does not include the
-family code or CRC. Given as upper case hexadecimal digits (0-9A-F).\
+family code or CRC. Given as upper case hexadecimal digits (0-9A-F).  
 *r id* is the *id* in reverse order, which is often used in other
 applications and labeling.
 
 locator
 -------
 
-r_locator
----------
+r\_locator
+----------
 
-*read-only, ascii*\
+*read-only, ascii*  
 Uses an extension of the 1-wire design from iButtonLink company that
 associated 1-wire physical connections with a unique 1-wire code. If the
 connection is behind a **Link Locator** the *locator will show a unique
-8-byte number (16 character hexadecimal) starting with family code FE.*\
+8-byte number (16 character hexadecimal) starting with family code
+FE.*  
 If no **Link Locator** is between the device and the master, the
-*locator* field will be all FF.\
+*locator* field will be all FF.  
 *r locator* is the *locator* in reverse order.
 
 present (DEPRECATED)
 --------------------
 
-*read-only, yes-no*\
+*read-only, yes-no*  
 Is the device currently *present* on the 1-wire bus?
 
 type
 ----
 
-*read-only, ascii*\
+*read-only, ascii*  
 Part name assigned by Dallas Semi. E.g. *DS2401* Alternative packaging
 (iButton vs chip) will not be distiguished.
 
@@ -377,7 +363,7 @@ UVI
 ---
 
 The *UVI* sensor is an implementation of the *EE* class device with
-Ultra Violet Index sensing. All it\'s specific properties are in the
+Ultra Violet Index sensing. All it's specific properties are in the
 *UVI/* directory.
 
 ADDRESSING
@@ -386,17 +372,14 @@ ADDRESSING
 All 1-wire devices are factory assigned a unique 64-bit address. This
 address is of the form:
 
-**Family Code**
+**Family Code**  
+8 bits
 
-:   8 bits
+**Address**  
+48 bits
 
-**Address**
-
-:   48 bits
-
-**CRC**
-
-:   8 bits
+**CRC**  
+8 bits
 
 Addressing under OWFS is in hexadecimal, of form:
 
@@ -411,17 +394,14 @@ be correct.
 DATASHEET
 =========
 
-**UVI**
+**UVI**  
+http://www.hobby-boards.com/catalog/links/uvi2-r1/UVI%20Meter%20User%20Manual.pdf
 
-:   http://www.hobby-boards.com/catalog/links/uvi2-r1/UVI%20Meter%20User%20Manual.pdf
+**Moisture and Leaf Sensor**  
+http://www.hobby-boards.com/download/manuals/Moisture%20Meter.pdf
 
-**Moisture and Leaf Sensor**
-
-:   http://www.hobby-boards.com/download/manuals/Moisture%20Meter.pdf
-
-**4 Channel Hub**
-
-:   http://www.hobby-boards.com/download/manuals/4%20Channel%20Hub.pdf
+**4 Channel Hub**  
+http://www.hobby-boards.com/download/manuals/4%20Channel%20Hub.pdf
 
 SEE ALSO
 ========
@@ -528,4 +508,4 @@ http://www.owfs.org
 AUTHOR
 ======
 
-Paul Alfille (paul.alfille\@gmail.com)
+Paul Alfille (paul.alfille@gmail.com)

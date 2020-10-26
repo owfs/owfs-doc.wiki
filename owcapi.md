@@ -11,8 +11,8 @@ SYNOPSIS
 Initialization
 --------------
 
-**ssize_t OW_init(** *device name or full parameter string* **)**\
-**ssize_t OW_init_args(** *int argc, char \*\* args* **)**
+**ssize\_t OW\_init(** *device name or full parameter string* **)**  
+**ssize\_t OW\_init\_args(** *int argc, char \*\* args* **)**
 
 The full set of initialization options is extensive. They correspond
 roughly to the command line options of **owfs (1)** **owhttpd (1)** and
@@ -21,245 +21,213 @@ roughly to the command line options of **owfs (1)** **owhttpd (1)** and
 Get data
 --------
 
-**int OW_present(** *const char \* path* **)**\
-**int OW_get(** *const char \* path, char \*\* buffer, size_t \*
-buffer_length* **)**\
-**ssize_t OW_lread(** *const char \* path, unsigned char \* buffer,
-const size_t size, const off_t offset* **)**
+**int OW\_present(** *const char \* path* **)**  
+**int OW\_get(** *const char \* path, char \*\* buffer, size\_t \*
+buffer\_length* **)**  
+**ssize\_t OW\_lread(** *const char \* path, unsigned char \* buffer,
+const size\_t size, const off\_t offset* **)**
 
 Set data
 --------
 
-**ssize_t OW_put(** *const char \* path, const char \* buffer, size_t \*
-buffer_length* **)**\
-**ssize_t OW_lwrite(** *const char \* path, const unsigned char \*
-buffer, const size_t size, const off_t offset* **)**
+**ssize\_t OW\_put(** *const char \* path, const char \* buffer, size\_t
+\* buffer\_length* **)**  
+**ssize\_t OW\_lwrite(** *const char \* path, const unsigned char \*
+buffer, const size\_t size, const off\_t offset* **)**
 
 Debug
 -----
 
-**void OW_set_error_level(** *const char \*param* **)**\
-**void OW_set_error_print(** *const char \*param* **)**
+**void OW\_set\_error\_level(** *const char \*param* **)**  
+**void OW\_set\_error\_print(** *const char \*param* **)**
 
 Close
 -----
 
-**void OW_finish(** *void* **)**
+**void OW\_finish(** *void* **)**
 
 FUNCTIONS
 =========
 
-OW_init
--------
-
-*OW_init_string* offers the full flexibility of the **owfs (1)** and
-**owhttpd (1)** command line.
-
-*Arguments*
-
-:   Can be as simple as jus the device name, a full parameter
-    specification. One or more device names (includes tcp, serial,
-    usb\...) and command line switches. See **owfs (1)** for full
-    syntax.
-
-*Returns*
-
-:   0 for success. -1 on error and *errno* will be set. *OW_finish* does
-    not need to be called if *OW_init* fails.
-
-*Sequence*
-
-:   One of the *init* functions must be called before accessing the
-    1-wire bus. *OW_finish* is optional.
-
-OW_init_args
-------------
-
-*OW_init_args* offers the full flexibility of the **owfs (1)** and
-**owhttpd (1)** command line.
-
-*Arguments*
-
-:   One or more device names (includes tcp, serial, usb\...) and command
-    line switches. See **owfs (1)** for full syntax. Unlike
-    *OW_init_string* the arguments are in argv/argc format.
-
-*Returns*
-
-:   0 for success. -1 on error and *errno* will be set. *OW_finish* does
-    not need to be called if *OW_init* fails.
-
-*Sequence*
-
-:   One of the *init* functions must be called before accessing the
-    1-wire bus. *OW_finish* is optional.
-
-OW_present
-----------
-
-*OW_present* is used to check presence of a 1-wire device.
-
-*Arguments*
-
-:   *path* is the path to the directory or file (property).
-
-*Returns*
-
-:   0 on success. -1 on error (and *errno* is set).
-
-*Sequence*
-
-:   One of the *init* functions must be called before accessing the
-    1-wire bus. *OW_finish* is optional.
-
-OW_get
-------
-
-*OW_get* is used to get directory listings and file contents. The
-results are put in a dynamically allocated buffer.
-
-*Arguments*
-
-:   *path* is the path to the directory or file (property). *\*buffer*
-    returns a pointer to a buffer containing the directory (comma
-    separated) or value. *buffer_length* returns the length of the
-    value/string in *buffer*
-
-*Returns*
-
-:   number of bytes on success. -1 on error (and *errno* is set).
-
-*Sequence*
-
-:   One of the *init* functions must be called before accessing the
-    1-wire bus. *OW_finish* is optional.
-
-*Important note*
-
-:   *buffer* is allocated ( with malloc ) by *OW_get* but must be freed
-    in your program. See **malloc (3)** and **free (3)**
-
-OW_lread
+OW\_init
 --------
 
-*OW_lread* is used to read 1-wire memory chips. Think of it as a
+*OW\_init\_string* offers the full flexibility of the **owfs (1)** and
+**owhttpd (1)** command line.
+
+*Arguments*  
+Can be as simple as jus the device name, a full parameter specification.
+One or more device names (includes tcp, serial, usb...) and command line
+switches. See **owfs (1)** for full syntax.
+
+*Returns*  
+0 for success. -1 on error and *errno* will be set. *OW\_finish* does
+not need to be called if *OW\_init* fails.
+
+*Sequence*  
+One of the *init* functions must be called before accessing the 1-wire
+bus. *OW\_finish* is optional.
+
+OW\_init\_args
+--------------
+
+*OW\_init\_args* offers the full flexibility of the **owfs (1)** and
+**owhttpd (1)** command line.
+
+*Arguments*  
+One or more device names (includes tcp, serial, usb...) and command line
+switches. See **owfs (1)** for full syntax. Unlike *OW\_init\_string*
+the arguments are in argv/argc format.
+
+*Returns*  
+0 for success. -1 on error and *errno* will be set. *OW\_finish* does
+not need to be called if *OW\_init* fails.
+
+*Sequence*  
+One of the *init* functions must be called before accessing the 1-wire
+bus. *OW\_finish* is optional.
+
+OW\_present
+-----------
+
+*OW\_present* is used to check presence of a 1-wire device.
+
+*Arguments*  
+*path* is the path to the directory or file (property).
+
+*Returns*  
+0 on success. -1 on error (and *errno* is set).
+
+*Sequence*  
+One of the *init* functions must be called before accessing the 1-wire
+bus. *OW\_finish* is optional.
+
+OW\_get
+-------
+
+*OW\_get* is used to get directory listings and file contents. The
+results are put in a dynamically allocated buffer.
+
+*Arguments*  
+*path* is the path to the directory or file (property). *\*buffer*
+returns a pointer to a buffer containing the directory (comma separated)
+or value. *buffer\_length* returns the length of the value/string in
+*buffer*
+
+*Returns*  
+number of bytes on success. -1 on error (and *errno* is set).
+
+*Sequence*  
+One of the *init* functions must be called before accessing the 1-wire
+bus. *OW\_finish* is optional.
+
+*Important note*  
+*buffer* is allocated ( with malloc ) by *OW\_get* but must be freed in
+your program. See **malloc (3)** and **free (3)**
+
+OW\_lread
+---------
+
+*OW\_lread* is used to read 1-wire memory chips. Think of it as a
 combination of *lseek* and *read* It allows random-access to the memory,
-specifying location and length. Unlike *OW_get* directories cannot be
+specifying location and length. Unlike *OW\_get* directories cannot be
 obtained and the buffer must be pre-allocated rather than allocated by
 the routine. *buffer* must be at least *size* length.
 
-*Arguments*
+*Arguments*  
+*path* is the path to the file (property). *buffer* is the
+(pre-allocated) memory area where the value will be placed. *size* is
+the length of bytes requested. *offset* is the position in file to start
+reading.
 
-:   *path* is the path to the file (property). *buffer* is the
-    (pre-allocated) memory area where the value will be placed. *size*
-    is the length of bytes requested. *offset* is the position in file
-    to start reading.
+*Returns*  
+number of bytes on success. -1 on error (and *errno* is set).
 
-*Returns*
+*Sequence*  
+One of the *init* functions must be called before accessing the 1-wire
+bus. *OW\_finish* is optional.
 
-:   number of bytes on success. -1 on error (and *errno* is set).
+OW\_put
+-------
 
-*Sequence*
+*OW\_put* is an easy way to write to 1-wire chips.
 
-:   One of the *init* functions must be called before accessing the
-    1-wire bus. *OW_finish* is optional.
+*Arguments*  
+*path* is the path to the file (property). *buffer* is the value to be
+written. *buffer\_length* is the length of the value *buffer.* *Returns*
+number of bytes on success. -1 on error (and *errno* is set).
 
-OW_put
-------
+*Sequence*  
+One of the *init* functions must be called before accessing the 1-wire
+bus. *OW\_finish* is optional.
 
-*OW_put* is an easy way to write to 1-wire chips.
+OW\_lwrite
+----------
 
-*Arguments*
-
-:   *path* is the path to the file (property). *buffer* is the value to
-    be written. *buffer_length* is the length of the value *buffer.*
-    *Returns* number of bytes on success. -1 on error (and *errno* is
-    set).
-
-*Sequence*
-
-:   One of the *init* functions must be called before accessing the
-    1-wire bus. *OW_finish* is optional.
-
-OW_lwrite
----------
-
-*OW_lwrite* is the companion of *OW_lread.* It allows writing to
+*OW\_lwrite* is the companion of *OW\_lread.* It allows writing to
 arbitrary positions in 1-wire memory. Think of it as a combination of
 *lseek* and *write.* *buffer* must be at least *size* length.
 
-*Arguments*
+*Arguments*  
+*path* is the path to the file (property). *buffer* is the data to be
+written. *size* is the length of bytes to be written. *offset* is the
+position in file to start writing.
 
-:   *path* is the path to the file (property). *buffer* is the data to
-    be written. *size* is the length of bytes to be written. *offset* is
-    the position in file to start writing.
+*Returns*  
+number of bytes on success. -1 on error (and *errno* is set).
 
-*Returns*
+*Sequence*  
+One of the *init* functions must be called before accessing the 1-wire
+bus. *OW\_finish* is optional.
 
-:   number of bytes on success. -1 on error (and *errno* is set).
+OW\_set\_error\_level
+---------------------
 
-*Sequence*
+*OW\_set\_error\_level* sets the debug output to a certain level. 0 is
+default, and higher value gives more output.  
+(0=default, 1=err\_connect, 2=err\_call, 3=err\_data, 4=err\_detail,
+5=err\_debug, 6=err\_beyond)
 
-:   One of the *init* functions must be called before accessing the
-    1-wire bus. *OW_finish* is optional.
+*Arguments*  
+*params* is the level. Should be an integer.
 
-OW_set_error_level
-------------------
+*Returns*  
+None
 
-*OW_set_error_level* sets the debug output to a certain level. 0 is
-default, and higher value gives more output.\
-(0=default, 1=err_connect, 2=err_call, 3=err_data, 4=err_detail,
-5=err_debug, 6=err_beyond)
+*Sequence*  
+One of the *init* functions must be called before setting the level,
+since *init* defaults to level 0.
 
-*Arguments*
+OW\_set\_error\_print
+---------------------
 
-:   *params* is the level. Should be an integer.
-
-*Returns*
-
-:   None
-
-*Sequence*
-
-:   One of the *init* functions must be called before setting the level,
-    since *init* defaults to level 0.
-
-OW_set_error_print
-------------------
-
-*OW_set_error_print* sets where the debug output should be directed.
+*OW\_set\_error\_print* sets where the debug output should be directed.
 0=mixed output, 1=syslog, 2=console.
 
-*Arguments*
+*Arguments*  
+*params* is the level. Should be an integer between 0 and 2.
 
-:   *params* is the level. Should be an integer between 0 and 2.
+*Returns*  
+None
 
-*Returns*
+*Sequence*  
+One of the *init* functions must be called before setting the level,
+since *init* defaults to 0 (mixed output).
 
-:   None
+OW\_finish
+----------
 
-*Sequence*
-
-:   One of the *init* functions must be called before setting the level,
-    since *init* defaults to 0 (mixed output).
-
-OW_finish
----------
-
-*OW_finish* cleans up the *OWFS* 1-wire routines, releases devices and
+*OW\_finish* cleans up the *OWFS* 1-wire routines, releases devices and
 memory.
 
-*Arguments*
+*Arguments*  
+None.
 
-:   None.
+*Returns*  
+None
 
-*Returns*
-
-:   None
-
-*Sequence*
-
-:   *OW_finish* is optional since cleanup is automatic on program exit.
+*Sequence*  
+*OW\_finish* is optional since cleanup is automatic on program exit.
 
 DESCRIPTION
 ===========
@@ -314,40 +282,35 @@ C programs.
 compatibility) directly from a C program. There are analogous modules
 for other programming languages:
 
-*C*
+*C*  
+libowcapi
 
-:   libowcapi
+*perl*  
+owperl
 
-*perl*
+*php*  
+owphp
 
-:   owperl
+*python*  
+owpython
 
-*php*
-
-:   owphp
-
-*python*
-
-:   owpython
-
-*tcl*
-
-:   owtcl
+*tcl*  
+owtcl
 
 EXAMPLE
 =======
 
-/\* Simple directory listing \-- no error checking \*/\
-\#include \<owcapi.h\>\
-unsigned char \* buf;\
-size_t s ;\
-OW_init(\"/dev/ttyS0\");\
-OW_set_error_print(\"2\");\
-OW_set_error_level(\"6\");\
-OW_get(\"/\",&buf,&s) ;\
-printf(\"Directory %s,buf);\
-free(buf);\
-OW_finish() ;
+/\* Simple directory listing -- no error checking \*/  
+\#include &lt;owcapi.h&gt;  
+unsigned char \* buf;  
+size\_t s ;  
+OW\_init("/dev/ttyS0");  
+OW\_set\_error\_print("2");  
+OW\_set\_error\_level("6");  
+OW\_get("/",&buf,&s) ;  
+printf("Directory %s,buf);  
+free(buf);  
+OW\_finish() ;
 
 SEE ALSO
 ========
@@ -436,7 +399,7 @@ Crypto
 Pressure
 --------
 
-**DS2406 (3) \-- TAI8570**
+**DS2406 (3) -- TAI8570**
 
 AVAILABILITY
 ============
@@ -446,4 +409,4 @@ http://www.owfs.org
 AUTHOR
 ======
 
-Paul Alfille (paul.alfille\@gmail.com)
+Paul Alfille (paul.alfille@gmail.com)

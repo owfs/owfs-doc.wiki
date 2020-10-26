@@ -9,10 +9,10 @@ SYNOPSIS
 Wall-TH Humidity and Temperature Sensor.
 ----------------------------------------
 
-**FE** \[.\]XXXXXXXX2X00\[XX\]\[/\[ **TH/humidity** \|
-**TH/latesthumidity** \| **TH/temperature** \| **TH/latesttemp** \|
-**TH/led** \| **firmware** \| **subtype** \| **address** \| **crc8** \|
-**id** \| **locator** \| **r_address** \| **r_id** \| **r_locator** \|
+**FE** \[.\]XXXXXXXX2X00\[XX\]\[/\[ **TH/humidity** |
+**TH/latesthumidity** | **TH/temperature** | **TH/latesttemp** |
+**TH/led** | **firmware** | **subtype** | **address** | **crc8** |
+**id** | **locator** | **r\_address** | **r\_id** | **r\_locator** |
 **type** \]\]
 
 FAMILY CODE
@@ -26,15 +26,15 @@ SPECIAL PROPERTIES
 TH/humidity
 -----------
 
-*read-only, floating point*\
-*Humidity* read by the chip at high resolution (\~13 bits). Unit is %
+*read-only, floating point*  
+*Humidity* read by the chip at high resolution (~13 bits). Unit is %
 relative humidity. Negative values indicate a condensing condition.
 Conversion takes about one second.
 
 TH/latesthumidity
 -----------------
 
-*read-only, floating point*\
+*read-only, floating point*  
 Latest measured humidity. Reading this node will never trigger a
 combined humidity/temperature conversion. Intended for use after a
 previous read of the **TH/temperature** node or in conjunction with
@@ -43,8 +43,8 @@ previous read of the **TH/temperature** node or in conjunction with
 TH/temperature
 --------------
 
-*read-only, floating point*\
-*Temperature* read by the chip at high resolution (\~13 bits). Units are
+*read-only, floating point*  
+*Temperature* read by the chip at high resolution (~13 bits). Units are
 selected from the invoking command line. See **owfs(1)** or
 **owhttpd(1)** for choices. Default is Celsius. Conversion takes about
 one second.
@@ -52,7 +52,7 @@ one second.
 TH/latesttemp
 -------------
 
-*read-only, floating point*\
+*read-only, floating point*  
 Latest measured temperature. Reading this node will never trigger a
 combined humidity/temperature conversion. Intended for use after a
 previous read of the **TH/humidity** node or in conjunction with
@@ -61,13 +61,13 @@ previous read of the **TH/humidity** node or in conjunction with
 TH/led
 ------
 
-*write-only, yes-no*\
+*write-only, yes-no*  
 Switches the indicator LED on/off.
 
 firmware
 --------
 
-*read-only, ascii*\
+*read-only, ascii*  
 Firmware version of the Smart Slave displayed as major.major number.
 Firmware versions of the SS-WALL-TH before 1.4 had known issues with
 humidity reporting.
@@ -75,8 +75,8 @@ humidity reporting.
 subtype
 -------
 
-*read-only, ascii*\
-Subtype of the Smart Slave. Currently only possible value is \"TH\"
+*read-only, ascii*  
+Subtype of the Smart Slave. Currently only possible value is "TH"
 signifying an SS-WALL-TH drywall temperature/humidity sensor.
 
 STANDARD PROPERTIES
@@ -85,20 +85,20 @@ STANDARD PROPERTIES
 address
 -------
 
-r_address
----------
+r\_address
+----------
 
-*read-only, ascii*\
+*read-only, ascii*  
 The entire 64-bit unique ID. Given as upper case hexadecimal digits
-(0-9A-F).\
-*address* starts with the *family* code\
+(0-9A-F).  
+*address* starts with the *family* code  
 *r address* is the *address* in reverse order, which is often used in
 other applications and labeling.
 
 crc8
 ----
 
-*read-only, ascii*\
+*read-only, ascii*  
 The 8-bit error correction portion. Uses cyclic redundancy check.
 Computed from the preceding 56 bits of the unique ID number. Given as
 upper case hexadecimal digits (0-9A-F).
@@ -106,47 +106,48 @@ upper case hexadecimal digits (0-9A-F).
 family
 ------
 
-*read-only, ascii*\
+*read-only, ascii*  
 The 8-bit family code. Unique to each *type* of device. Given as upper
 case hexadecimal digits (0-9A-F).
 
 id
 --
 
-r_id
-----
+r\_id
+-----
 
-*read-only, ascii*\
+*read-only, ascii*  
 The 48-bit middle portion of the unique ID number. Does not include the
-family code or CRC. Given as upper case hexadecimal digits (0-9A-F).\
+family code or CRC. Given as upper case hexadecimal digits (0-9A-F).  
 *r id* is the *id* in reverse order, which is often used in other
 applications and labeling.
 
 locator
 -------
 
-r_locator
----------
+r\_locator
+----------
 
-*read-only, ascii*\
+*read-only, ascii*  
 Uses an extension of the 1-wire design from iButtonLink company that
 associated 1-wire physical connections with a unique 1-wire code. If the
 connection is behind a **Link Locator** the *locator will show a unique
-8-byte number (16 character hexadecimal) starting with family code FE.*\
+8-byte number (16 character hexadecimal) starting with family code
+FE.*  
 If no **Link Locator** is between the device and the master, the
-*locator* field will be all FF.\
+*locator* field will be all FF.  
 *r locator* is the *locator* in reverse order.
 
 present (DEPRECATED)
 --------------------
 
-*read-only, yes-no*\
+*read-only, yes-no*  
 Is the device currently *present* on the 1-wire bus?
 
 type
 ----
 
-*read-only, ascii*\
+*read-only, ascii*  
 Part name assigned by Dallas Semi. E.g. *DS2401* Alternative packaging
 (iButton vs chip) will not be distiguished.
 
@@ -203,17 +204,14 @@ ADDRESSING
 All 1-wire devices are factory assigned a unique 64-bit address. This
 address is of the form:
 
-**Family Code**
+**Family Code**  
+8 bits
 
-:   8 bits
+**Address**  
+48 bits
 
-**Address**
-
-:   48 bits
-
-**CRC**
-
-:   8 bits
+**CRC**  
+8 bits
 
 Addressing under OWFS is in hexadecimal, of form:
 
@@ -228,7 +226,7 @@ be correct.
 DATASHEET
 =========
 
-\
+  
 https://www.ibuttonlink.com/products/ss-wall-th
 
 SEE ALSO
@@ -336,4 +334,5 @@ http://www.owfs.org
 AUTHOR
 ======
 
-Paul Alfille \<paul.alfille\@gmail.com\> Jan Kandziora \<jjj\@gmx.de\>
+Paul Alfille &lt;paul.alfille@gmail.com&gt; Jan Kandziora
+&lt;jjj@gmx.de&gt;

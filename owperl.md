@@ -6,16 +6,16 @@ NAME
 SYNOPSIS
 ========
 
-**OW.pm**\
-**use OW ;**\
-**OW::init(** *interface* **);**\
+**OW.pm**  
+**use OW ;**  
+**OW::init(** *interface* **);**  
 **OW::init(** *initialization string* **);**
 
 The full set of initialization options is extensive. They correspond
 roughly to the command line options of ,B owfs (1) **owhttpd (1)** and
-**owftpd (1)**\
-**OW::get(** *path* **);**\
-**OW::put(** *path* **,** *value* **);**\
+**owftpd (1)**  
+**OW::get(** *path* **);**  
+**OW::put(** *path* **,** *value* **);**  
 **OW::finish();**
 
 DESCRIPTION
@@ -76,31 +76,27 @@ FUNCTIONS
 OW::init( interface )
 ---------------------
 
-*interface*\
+*interface*  
 Location of the 1-wire bus:
 
-\"u\"
+"u"  
+Direct connection to the 1-wire interface on the USB port -- *DS9490*
 
-:   Direct connection to the 1-wire interface on the USB port \--
-    *DS9490*
+/dev/ttySx  
+Direct connection to a 1-wire interface on the serial port -- *DS9097U*
+or *DS9097*
 
-/dev/ttySx
-
-:   Direct connection to a 1-wire interface on the serial port \--
-    *DS9097U* or *DS9097*
-
-port \| :port \| IPaddress:port
-
-:   Location of an *owserver* daemon that connects to the 1-wire bus.
-    Multiple *owperl* as well as *owfs* and *owhttpd* programs can
-    access the *owserver* process simultaneously. In fact, this will
-    probably be the preferred mode of access to OWFS for *owperl* except
-    in trivial applications.
+port | :port | IPaddress:port  
+Location of an *owserver* daemon that connects to the 1-wire bus.
+Multiple *owperl* as well as *owfs* and *owhttpd* programs can access
+the *owserver* process simultaneously. In fact, this will probably be
+the preferred mode of access to OWFS for *owperl* except in trivial
+applications.
 
 EXAMPLE
 =======
 
-perl -MOW -e \"OW::init(\'/dev/ttyS1\'); printf OW::get(\'\');\"
+perl -MOW -e "OW::init('/dev/ttyS1'); printf OW::get('');"
 
 SEE ALSO
 ========
@@ -207,4 +203,4 @@ http://www.owfs.org
 AUTHOR
 ======
 
-Paul Alfille (paul.alfille\@gmail.com)
+Paul Alfille (paul.alfille@gmail.com)

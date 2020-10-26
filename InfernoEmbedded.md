@@ -1,9 +1,8 @@
 NAME
 ====
 
-**InfernoEmbedded Softdevices**
-
-:   \- RGBW Controllers - Switch Masters - Firmware Updater
+**InfernoEmbedded Softdevices**  
+\- RGBW Controllers - Switch Masters - Firmware Updater
 
 SYNOPSIS
 ========
@@ -11,9 +10,9 @@ SYNOPSIS
 Software-implemented devices based on
 https://github.com/InfernoEmbedded/onewire-softdevice
 
-**ED** \[.\]XXXXXXXXXXXX\[XX\]\[/\[ **device** \| **version** \|
-**status** \| **enter_firmware_update** \| **address** \| **crc8** \|
-**id** \| **locator** \| **r_address** \| **r_id** \| **r_locator** \|
+**ED** \[.\]XXXXXXXXXXXX\[XX\]\[/\[ **device** | **version** |
+**status** | **enter\_firmware\_update** | **address** | **crc8** |
+**id** | **locator** | **r\_address** | **r\_id** | **r\_locator** |
 **type** \]\]
 
 FAMILY CODE
@@ -29,28 +28,28 @@ These properties are applicable to all Inferno Embedded softdevices.
 device
 ------
 
-*read-only, ascii text*\
+*read-only, ascii text*  
 The type of InfernoEmbedded Softdevice detected.
 
 version
 -------
 
-*read-only, integer*\
+*read-only, integer*  
 The version number reported by the device.
 
 status
 ------
 
-*read-only, integer*\
+*read-only, integer*  
 The 64 bit status register of the device.
 
-enter_firmware_update
----------------------
+enter\_firmware\_update
+-----------------------
 
-*write-only, yes-no*\
+*write-only, yes-no*  
 Write anything to reboot the device into the bootloader for firmware
 update. This may also be forced if you have physical access to the
-device by shorting SWCLK to ground on the device\'s programming header
+device by shorting SWCLK to ground on the device's programming header
 when powering up the device.
 
 FIRMWARE UPDATER PROPERTIES
@@ -59,36 +58,36 @@ FIRMWARE UPDATER PROPERTIES
 These properties are available when the device has entered firmware
 update mode.
 
-firmware_bootloader_size
-------------------------
+firmware\_bootloader\_size
+--------------------------
 
-*read-only, integer*\
+*read-only, integer*  
 The reserved size for the bootloader.
 
-firmware_range
---------------
+firmware\_range
+---------------
 
-*read-only, ascii text*\
+*read-only, ascii text*  
 The range of addresses available for the application (0xNNNN-0xNNNN).
 
-erase_firmware
---------------
+erase\_firmware
+---------------
 
-*write-only, yes-no*\
+*write-only, yes-no*  
 Write anything to erase the current application and prepare the device
 to accept a new firmware.
 
-update_firmware
----------------
+update\_firmware
+----------------
 
-*write-only, binary data*\
+*write-only, binary data*  
 Write the binary data for a firmware update here to reprogram the device
 after erasing.
 
-exit_firmware_update
---------------------
+exit\_firmware\_update
+----------------------
 
-*write-only, yes-no*\
+*write-only, yes-no*  
 Write anything to exit firmware update and start the application.
 
 RGBW CONTROLLER PROPERTIES
@@ -96,22 +95,22 @@ RGBW CONTROLLER PROPERTIES
 
 These controllers control a number of channels of RGBW lights.
 
-rgbw_all_off
-------------
-
-*write-only, yes-no*\
-Write anything to turn off all channels
-
-rgbw_channels
--------------
-
-*read-only, integer*\
-The number of RGBW channels supported by this device.
-
-rgbw_channelNN
+rgbw\_all\_off
 --------------
 
-*read-write, ascii text*\
+*write-only, yes-no*  
+Write anything to turn off all channels
+
+rgbw\_channels
+--------------
+
+*read-only, integer*  
+The number of RGBW channels supported by this device.
+
+rgbw\_channelNN
+---------------
+
+*read-write, ascii text*  
 Set the current value of channel NN, as: RRR,GGG,BBB,WWW,nnn where:
 RRR,GGG,BBB,WWW is the red, green, blue values respectively (0-255) nnn
 is the time to fade from the current colour to the new one, in
@@ -124,94 +123,93 @@ SWITCH MASTERS
 These devices have a number of indicator LEDs, switch inputs and relay
 outputs. Each are grouped into ports of a certain number of channels.
 
-switch_ports
-------------
+switch\_ports
+-------------
 
-*read-only, integer*\
+*read-only, integer*  
 The number of switch ports available.
 
-switch_channels
----------------
+switch\_channels
+----------------
 
-*read-only, integer*\
+*read-only, integer*  
 The number of channels available per switch port.
 
-switch_refresh_activations
---------------------------
+switch\_refresh\_activations
+----------------------------
 
-*write-only, yes-no*\
+*write-only, yes-no*  
 Write anything here to update the values of all switch ports from the
 device.
 
-switch_portN
-------------
+switch\_portN
+-------------
 
-*read-only, ascii text*\
-The last fetched state for the port (use switch_refresh_activations to
-fetch the state). Formatted as \"channel0,channel1\...channelN\", where
-each channel is \'0\' or \'1\' depending on whether it is activated.
+*read-only, ascii text*  
+The last fetched state for the port (use switch\_refresh\_activations to
+fetch the state). Formatted as "channel0,channel1...channelN", where
+each channel is '0' or '1' depending on whether it is activated.
 
-set_switch_type
----------------
+set\_switch\_type
+-----------------
 
-*write-only, ascii text*\
+*write-only, ascii text*  
 Sets the type of switch connected to the device. Format
-\"port,channel,type\" where port and channel are integer IDs, and type
-is:\
+"port,channel,type" where port and channel are integer IDs, and type
+is:  
 0 Toggle switch to VCC with pull-downs enabled on the device 1 Toggle
 switch to Gnd with pull-ups enabled on the device 2 Momentary switch to
 VCC with pull-downs enabled on the device 3 Momentary switch to Gnd with
 pull-ups enabled on the device
 
-led_ports
----------
+led\_ports
+----------
 
-*read-only, integer*\
+*read-only, integer*  
 The number of LED ports available.
 
-led_channels
-------------
+led\_channels
+-------------
 
-*read-only, integer*\
+*read-only, integer*  
 The number of channels available per LED port.
 
-led_portN
----------
+led\_portN
+----------
 
-*read-write, ascii text*\
-The state for the port. Formatted as \"channel0,channel1\...channelN\",
-where each channel is \'0\' or \'1\' depending on whether the LED is
-lit.
+*read-write, ascii text*  
+The state for the port. Formatted as "channel0,channel1...channelN",
+where each channel is '0' or '1' depending on whether the LED is lit.
 
-relay_ports
------------
+relay\_ports
+------------
 
-*read-only, integer*\
+*read-only, integer*  
 The number of relay ports available.
 
-relay_channels
---------------
+relay\_channels
+---------------
 
-*read-only, integer*\
+*read-only, integer*  
 The number of channels available per relay port.
 
-relay_portN
------------
+relay\_portN
+------------
 
-*read-write, ascii text*\
-The state for the port. Formatted as \"channel0,channel1\...channelN\",
-where each channel is \'0\' or \'1\' depending on whether the relay is
+*read-write, ascii text*  
+The state for the port. Formatted as "channel0,channel1...channelN",
+where each channel is '0' or '1' depending on whether the relay is
 activated.
 
-relay_modeN
------------
+relay\_modeN
+------------
 
-*read-write, ascii text*\
+*read-write, ascii text*  
 The mode for each relay on the port. Formatted as
-\"channel0,channel1\...channelN\", where each channel is one of the
-following modes:\
+"channel0,channel1...channelN", where each channel is one of the
+following modes:  
 0 Channel operates independently 1 Channel operates as a member of an
-even/odd pair\
+even/odd pair  
 If the channels are operated as pairs, the even numbered relay is
 activated when the even numbered channel is turned on, and the odd
 numbered relay is activated when the even numbered channel is turned
@@ -220,14 +218,14 @@ controlling devices such as roller shutters, projector screens and air
 conditioning dampers, which require one relay to be activated to open,
 and another to close.
 
-relay_timeoutN
---------------
+relay\_timeoutN
+---------------
 
-*read-write, ascii text*\
+*read-write, ascii text*  
 The timeout for each relay on the port. Formatted as
-\"channel0,channel1\...channelN\", where each channel is an integer
-(0-255) representing the number of seconds the relay will remain
-activated when operating as an even/odd pair.
+"channel0,channel1...channelN", where each channel is an integer (0-255)
+representing the number of seconds the relay will remain activated when
+operating as an even/odd pair.
 
 ADDRESSING
 ==========
@@ -235,17 +233,14 @@ ADDRESSING
 All 1-wire devices are factory assigned a unique 64-bit address. This
 address is of the form:
 
-**Family Code**
+**Family Code**  
+8 bits
 
-:   8 bits
+**Address**  
+48 bits
 
-**Address**
-
-:   48 bits
-
-**CRC**
-
-:   8 bits
+**CRC**  
+8 bits
 
 Addressing under OWFS is in hexadecimal, of form:
 
@@ -362,4 +357,4 @@ https://github.com/InfernoEmbedded/onewire-softdevice
 AUTHOR
 ======
 
-Alastair D\'Silva (alastair\@d-silva.org)
+Alastair D'Silva (alastair@d-silva.org)

@@ -6,7 +6,7 @@ NAME
 SYNOPSIS
 ========
 
-**owtap** *-p* owtap-tcp-port *-s* owserver-tcp-port\
+**owtap** *-p* owtap-tcp-port *-s* owserver-tcp-port  
 
 DESCRIPTION
 ===========
@@ -65,15 +65,14 @@ available, e.g: **owperl (3).**
 
 There are also many light-weight clients that can only talk to
 **owserver (1)** and not to the 1-Wire bus directly. They include shell
-and multiple language modules (perl, Visual Basic, python,\...)
+and multiple language modules (perl, Visual Basic, python,...)
 
 owserver protocol
 -----------------
 
 All the **owserver (1)** clients use the **owserver protocol** for
 communication. The **owserver protocol** is a well documented tcp/ip
-client/server protocol. Assigned the \"well known port\" default of
-4304.
+client/server protocol. Assigned the "well known port" default of 4304.
 
 owtap
 -----
@@ -81,7 +80,7 @@ owtap
 **owtap (1)** is interposed between **owserver (1)** and clients, to
 display and help resolve communication problems. Network communication
 is forwarded in both directions, but a visual display is also created,
-with statistics and \"drill-down\" of individual packets.
+with statistics and "drill-down" of individual packets.
 
 SPECIFIC OPTIONS
 ================
@@ -89,29 +88,29 @@ SPECIFIC OPTIONS
 -p
 --
 
-TCP port or IPaddress:port for *owtap*\
+TCP port or IPaddress:port for *owtap*  
 Other OWFS programs will access owtap via this address. (e.g. owdir -s
 IP:port /)
 
 -s
 --
 
-TCP port or IPaddress:port for *owserver*\
-The tcp port (IP:port) for the \"upstream\" owserver.
+TCP port or IPaddress:port for *owserver*  
+The tcp port (IP:port) for the "upstream" owserver.
 
 EXAMPLE
 =======
 
-If **owserver (1)** is started:\
-**owserver -p 4304 -d /dev/ttyS0**\
+If **owserver (1)** is started:  
+**owserver -p 4304 -d /dev/ttyS0**  
 owserver on tcp port 4304 and connects to a physical 1-wire bus on a
 serial port.
 
-You can directly query **owserver (1)** with\
+You can directly query **owserver (1)** with  
 **owdir -s 4304 /**
 
-To see the protocol in action:\
-**owtap -s 4304 -p 3000**\
+To see the protocol in action:  
+**owtap -s 4304 -p 3000**  
 **owdir -p 3000 /**
 
 In this case **owtap (1)** is connecting to **owserver (1)** on the
@@ -223,7 +222,7 @@ Crypto
 Pressure
 --------
 
-**DS2406 (3) \-- TAI8570**
+**DS2406 (3) -- TAI8570**
 
 AVAILABILITY
 ============
@@ -233,4 +232,4 @@ http://www.owfs.org
 AUTHOR
 ======
 
-Paul Alfille (paul.alfille\@gmail.com)
+Paul Alfille (paul.alfille@gmail.com)

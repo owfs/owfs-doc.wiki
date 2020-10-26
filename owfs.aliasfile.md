@@ -8,9 +8,8 @@ SYNOPSIS
 
 An OWFS alias file is specified on the command line:
 
-**owfs -a alias_file \[other options\]**
-
-:   The file name is arbitrary, there is no default alias file used.
+**owfs -a alias\_file \[other options\]**  
+The file name is arbitrary, there is no default alias file used.
 
 USAGE
 =====
@@ -25,18 +24,14 @@ SYNTAX
 
 Similar to Unix shell script or perl syntax
 
-Comments
+Comments  
+\# Any *\#* marks the start of a comment  
+\# blank lines are ignored
 
-:   \# Any *\#* marks the start of a comment\
-    \# blank lines are ignored
-
-```{=html}
 <!-- -->
-```
 
-Options
-
-:   **option** **option = value** \# options need a value
+Options  
+**option** **option = value** \# options need a value
 
 DESCRIPTION
 ===========
@@ -84,63 +79,96 @@ Configuration
 -------------
 
 **owfs.aliasfile (5)** allows aliases to be set for 1-wire serial
-numbers.\
-\"alias=path-to/alias-file\" In the owfs configuration file sets the
-path to the alias file.\
+numbers.  
+"alias=path-to/alias-file" In the owfs configuration file sets the path
+to the alias file.  
 
 OPTIONS
 =======
 
--   \
+-     
     The alias file should contain a list of aliases one per line in the
-    format, serial-number = alias\
-    ie. 12.0AB668000000 = office\
-    · The serial number is in hexidecimal in any format that owfs
-    accepts · dots are optional\
-    · CRC8 is optional but must be accurate if specified\
-    · Initial / in the path is allowed\
-    · hexidecimal upper or lower case\
-    · The separator between ID and name can be any combination of
-    spaces, tabs and the = sign\
-    · Empty lines are ignored\
-    · Bad lines are ignored\
-    There are some caveats:\
-    · Only devices can get human readable names, not individual
-    properties. So in the example above\
-    12.0AB668000000 = office\
-    NOT\
-    12.0AB668000000/PIO.B = office\
-    · Alias names can\'t interfere with \"reserved words\" like
-    uncached, statistics, alarm\...\
-    · Alias names can\'t be a directory. E.g no \"bedroom/light\"\
-    · Spaces in names might be confusing to some of the programs.\
-    · Alias files must be specified locally\
-    The current design:\
-    · Aliases can be initially assigned in the alias file and specified
-    on the command line\
-    · Same format: serial_number = alias_name\
-    · multiple lines allowed\
-    · repeats of name or serial numbers allowed, but duplicates will be
-    overwritten\
-    · The list of currently known alias pairings can be generated
-    dynamically by reading\
-    /settings/alias/list\
-    · Alias names can be changed by writing to a device\'s alias
-    property\
+    format, serial-number = alias  
+    ie. 12.0AB668000000 = office  
+
+  
+
+> -   The serial number is in hexadecimal in any format that owfs
+>     accepts
+>
+>     -   2 dots are optional
+>
+>     -   CRC8 is optional but must be accurate if specified
+>
+>     -   Initial / in the path is allowed
+>
+>     -   hexadecimal upper or lower case
+>
+> -   The separator between ID and name can be any combination of
+>     spaces, tabs and the = sign
+>
+> -   Empty lines are ignored
+>
+> -   Bad lines are ignored
+
+  
+There are some caveats:  
+
+> -   Only devices can get human readable names, not individual
+>     properties.
+>
+> So in the example above  
+>
+> 12.0AB668000000 = office  
+>
+> NOT  
+>
+> 12.0AB668000000/PIO.B = office
+>
+>   
+>
+> -   Alias names can't interfere with "reserved words" like uncached,
+>     statistics, alarm...
+>
+> -   Alias names can't be a directory. E.g no "bedroom/light"
+>
+> -   Spaces in names might be confusing to some of the programs.
+>
+> -   Alias files must be specified locally
+
+  
+The current design:
+
+> -   Aliases can be initially assigned in the alias file and specified
+>     on the command line
+>
+>     -   Same format: serial\_number = alias\_name
+>
+>     -   multiple lines allowed
+>
+>     -   repeats of name or serial numbers allowed, but duplicates will
+>         be overwritten
+>
+> -   The list of currently known alias pairings can be generated
+>     dynamically by reading  
+>
+> /settings/alias/list
+>
+> -   Alias names can be changed by writing to a device's alias property
+
+  
 
 SAMPLE
 ======
 
-Here is a sample alias file.
+Here is a sample alias file.  
 
-:   
-
-2C.66FE04000000 = Window\
-2C.1B7900000000 = Door\
-22.367A03000000 = Vacant_room\
-12.C4DF1F000000 = Hall closet\
-81.6B1B24000000 = BusMasterID\
-89.BD29C300705E = Light\
+2C.66FE04000000 = Window  
+2C.1B7900000000 = Door  
+22.367A03000000 = Vacant\_room  
+12.C4DF1F000000 = Hall closet  
+81.6B1B24000000 = BusMasterID  
+89.BD29C300705E = Light  
 
 SEE ALSO
 ========
@@ -229,7 +257,7 @@ Crypto
 Pressure
 --------
 
-**DS2406 (3) \-- TAI8570**
+**DS2406 (3) -- TAI8570**
 
 AVAILABILITY
 ============
@@ -239,4 +267,4 @@ http://www.owfs.org
 AUTHOR
 ======
 
-Paul Alfille (paul.alfille\@gmail.com)
+Paul Alfille (paul.alfille@gmail.com)

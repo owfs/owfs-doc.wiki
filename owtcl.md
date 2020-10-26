@@ -1,4 +1,4 @@
-\
+  
 
 NAME
 ====
@@ -10,15 +10,15 @@ SYNOPSIS
 
 **package require ow**
 
-**ow*** option *?*arg \...*?
+**ow*** option *?*arg ...*?
 
-**::OW::init*** interface *?*interface \...*? ?*arg \...*?\
-**::OW::finish**\
-**::OW::isconnect**\
-**::OW::get*** *?*path*? ?*arg \...*?\
-**::OW::put*** path *?*value*?\
-**::OW::isdirectory*** path*\
-**::OW::isdir*** path*\
+**::OW::init*** interface *?*interface ...*? ?*arg ...*?  
+**::OW::finish**  
+**::OW::isconnect**  
+**::OW::get*** *?*path*? ?*arg ...*?  
+**::OW::put*** path *?*value*?  
+**::OW::isdirectory*** path*  
+**::OW::isdir*** path*  
 **::OW::exists*** path*
 
 DESCRIPTION
@@ -77,171 +77,117 @@ COMMANDS
 Performs one of several operations, depending on *option*. The legal
 *option*s (which may be abbreviated) are:
 
-**ow open ***arg \...*
+**ow open ***arg ...*  
+Connect to 1-wire adapter or *owserver*. *arg ...* defines a way of
+connection to the 1-wire bus.  
+The full set of initialization args is extensive. They correspond
+roughly to the command line args of **owfs (1)** **owhttpd (1)** and
+**owftpd (1)**
 
-:   Connect to 1-wire adapter or *owserver*. *arg \...* defines a way of
-    connection to the 1-wire bus.\
-    The full set of initialization args is extensive. They correspond
-    roughly to the command line args of **owfs (1)** **owhttpd (1)** and
-    **owftpd (1)**
-
-```{=html}
 <!-- -->
-```
 
-**ow close**
+**ow close**  
+Close connection to 1-wire bus or owserver.
 
-:   Close connection to 1-wire bus or owserver.
-
-```{=html}
 <!-- -->
-```
 
-**ow version** ?*-list*?
+**ow version** ?*-list*?  
+Return version of the owtcl and owlib/
 
-:   Return version of the owtcl and owlib/
-
-```{=html}
 <!-- -->
-```
 
-**ow opened**
+**ow opened**  
+Return 1 if connected to 1-wire adapter or *owserver*, otherwise 0.
 
-:   Return 1 if connected to 1-wire adapter or *owserver*, otherwise 0.
-
-```{=html}
 <!-- -->
-```
 
-**ow error** *level* *value*
+**ow error** *level* *value*  
+Set debug options. See **owfs (5)**
 
-:   Set debug options. See **owfs (5)**
-
-```{=html}
 <!-- -->
-```
 
-**ow error** *print* *value*
+**ow error** *print* *value*  
+Set debug options. See **owfs (5)**
 
-:   Set debug options. See **owfs (5)**
-
-```{=html}
 <!-- -->
-```
 
-**ow get** *path* ?*-list*?
+**ow get** *path* ?*-list*?  
+Returns contents of OWFS directory as the list if path contains name
+OWFS directory. If path is name of OWFS file, returns of contents of
+this file. For files \*.ALL returns a values list.
 
-:   Returns contents of OWFS directory as the list if path contains name
-    OWFS directory. If path is name of OWFS file, returns of contents of
-    this file. For files \*.ALL returns a values list.
-
-```{=html}
 <!-- -->
-```
 
-**ow put ***path value*
+**ow put ***path value*  
+Puts *value* in OWFS file indicated in *path*. For files \*.ALL use a
+value list.
 
-:   Puts *value* in OWFS file indicated in *path*. For files \*.ALL use
-    a value list.
-
-```{=html}
 <!-- -->
-```
 
-**ow isdirectory ***path*
+**ow isdirectory ***path*  
+If *path* is the directory return 1. Otherwise return 0.
 
-:   If *path* is the directory return 1. Otherwise return 0.
-
-```{=html}
 <!-- -->
-```
 
-**ow isdir ***path*
+**ow isdir ***path*  
+Synonym of **ow isdirectory**
 
-:   Synonym of **ow isdirectory**
-
-```{=html}
 <!-- -->
-```
 
-**ow set ***path*
-
-:   Creates a new **ow**-like command with root in the *path*. A new
-    command allows options *get*, *put*, *isdirectory*, *isdir* and
-    *set*.
+**ow set ***path*  
+Creates a new **ow**-like command with root in the *path*. A new command
+allows options *get*, *put*, *isdirectory*, *isdir* and *set*.
 
 LOW-LEVEL COMMANDS
 ==================
 
 The following low-level commands are possible:
 
-**::OW::init ***interface *?*interface \...*? ?*arg \...*?
+**::OW::init ***interface *?*interface ...*? ?*arg ...*?  
+Connect to 1-wire adapter or *owserver*. *interface* and *arg ...*
+defines a way of connection to the 1-wire bus.  
+The full set of initialization options is extensive. They correspond
+roughly to the command line options of ,B owfs (1) **owhttpd (1)** and
+**owftpd (1)**
 
-:   Connect to 1-wire adapter or *owserver*. *interface* and *arg \...*
-    defines a way of connection to the 1-wire bus.\
-    The full set of initialization options is extensive. They correspond
-    roughly to the command line options of ,B owfs (1) **owhttpd (1)**
-    and **owftpd (1)**
-
-```{=html}
 <!-- -->
-```
 
-**::OW::finish**
+**::OW::finish**  
+Close connection to 1-wire bus or owserver.
 
-:   Close connection to 1-wire bus or owserver.
-
-```{=html}
 <!-- -->
-```
 
-**::OW::isconnect**
+**::OW::isconnect**  
+Return 1 if connected to 1-wire adapter or *owserver*, otherwise 0.
 
-:   Return 1 if connected to 1-wire adapter or *owserver*, otherwise 0.
-
-```{=html}
 <!-- -->
-```
 
-**::OW::get **?*path*? ?*-list*?
+**::OW::get **?*path*? ?*-list*?  
+Returns contents of OWFS directory as the list if path contains name
+OWFS directory. If path is name of OWFS file, returns of contents of
+this file. For files \*.ALL returns a values list. If path is not
+defined, contents of root OWFS directory come back.
 
-:   Returns contents of OWFS directory as the list if path contains name
-    OWFS directory. If path is name of OWFS file, returns of contents of
-    this file. For files \*.ALL returns a values list. If path is not
-    defined, contents of root OWFS directory come back.
-
-```{=html}
 <!-- -->
-```
 
-**::OW::put ***path *?*value*?
+**::OW::put ***path *?*value*?  
+Puts *value* in OWFS file indicated in *path*. For files \*.ALL use a
+value list. If /fIvalue is not defined, puts a empty string.
 
-:   Puts *value* in OWFS file indicated in *path*. For files \*.ALL use
-    a value list. If /fIvalue is not defined, puts a empty string.
-
-```{=html}
 <!-- -->
-```
 
-**::OW::isdirectory ***path*
+**::OW::isdirectory ***path*  
+If *path* is the directory - return 1. Otherwise return 0.
 
-:   If *path* is the directory - return 1. Otherwise return 0.
-
-```{=html}
 <!-- -->
-```
 
-**::OW::isdir ***path*
+**::OW::isdir ***path*  
+Synonym of **::OW::isdirectory**
 
-:   Synonym of **::OW::isdirectory**
-
-```{=html}
 <!-- -->
-```
 
-**::OW::exists ***path*
-
-:   If *path* is exists - return 1. Otherwise return 0.
+**::OW::exists ***path*  
+If *path* is exists - return 1. Otherwise return 0.
 
 EXAMPLE
 =======
@@ -346,7 +292,7 @@ Crypto
 Pressure
 --------
 
-**DS2406 (3) \-- TAI8570**
+**DS2406 (3) -- TAI8570**
 
 AVAILABILITY
 ============
@@ -356,4 +302,4 @@ http://www.owfs.org
 AUTHOR
 ======
 
-Serg Oskin (serg\@oskin.ru)
+Serg Oskin (serg@oskin.ru)
